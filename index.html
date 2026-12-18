@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,29 +8,75 @@
     name="description"
     content="Faisal Labs builds AI-driven cybersecurity, cloud infrastructure, and software solutions for modern enterprises."
   />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0B141D" />
+  <link rel="canonical" href="https://sikimiki.github.io/FAISAL-LABS/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FAISAL LABS" />
+  <meta property="og:url" content="https://sikimiki.github.io/FAISAL-LABS/" />
   <meta property="og:title" content="FAISAL LABS" />
   <meta
     property="og:description"
     content="Advanced AI-driven cybersecurity and threat intelligence for the modern enterprise."
   />
-  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sikimiki.github.io/FAISAL-LABS/logo.webp" />
+  <meta property="og:image:alt" content="FAISAL LABS logo" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FAISAL LABS" />
+  <meta
+    name="twitter:description"
+    content="Advanced AI-driven cybersecurity and threat intelligence for the modern enterprise."
+  />
+  <meta name="twitter:image" content="https://sikimiki.github.io/FAISAL-LABS/logo.webp" />
+  <meta name="twitter:image:alt" content="FAISAL LABS logo" />
+
   <title>FAISAL LABS</title>
-  <link rel="icon" type="image/webp" href="./logo.webp" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
   <script>
     (function () {
+      var root = document.documentElement;
+      var theme = 'dark';
       try {
         var stored = localStorage.getItem('faisal-labs-theme');
-        var theme =
-          stored === 'light' || stored === 'dark'
-            ? stored
-            : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-        document.documentElement.classList.add(theme);
-        document.documentElement.style.colorScheme = theme;
+        if (stored === 'light' || stored === 'dark') {
+          theme = stored;
+        } else if (!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          theme = 'light';
+        }
+      } catch (e) {
+        theme =
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark';
+      }
+
+      root.classList.add(theme);
+      root.style.colorScheme = theme;
+      var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute('content', theme === 'light' ? '#E5E7EB' : '#0B141D');
+      }
+
+      var supported = ['en', 'ar', 'ru', 'ja'];
+      var storedLang = '';
+      try {
+        storedLang = (localStorage.getItem('i18nextLng') || '').toLowerCase();
       } catch (e) {}
+      if (storedLang.indexOf('jp') === 0) storedLang = 'ja';
+      var lang = storedLang.split('-')[0];
+      if (supported.indexOf(lang) === -1) {
+        var browserLang =
+          (typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'en').toLowerCase();
+        if (browserLang.indexOf('jp') === 0) browserLang = 'ja';
+        lang = browserLang.split('-')[0];
+        if (supported.indexOf(lang) === -1) lang = 'en';
+      }
+      root.lang = lang;
+      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     })();
   </script>
 

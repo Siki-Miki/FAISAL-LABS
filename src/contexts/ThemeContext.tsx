@@ -2,6 +2,11 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 
 type Theme = 'dark' | 'light';
 
+const THEME_COLORS: Record<Theme, string> = {
+  dark: '#0B141D',
+  light: '#E5E7EB',
+};
+
 interface ThemeContextType {
   theme: Theme;
   toggleTheme: () => void;
@@ -40,6 +45,15 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.classList.remove('dark', 'light');
     root.classList.add(theme);
     root.style.colorScheme = theme;
+
+    let themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!themeColorMeta) {
+      themeColorMeta = document.createElement('meta');
+      themeColorMeta.setAttribute('name', 'theme-color');
+      document.head.appendChild(themeColorMeta);
+    }
+    themeColorMeta.setAttribute('content', THEME_COLORS[theme]);
+
     try {
       localStorage.setItem('faisal-labs-theme', theme);
     } catch {
