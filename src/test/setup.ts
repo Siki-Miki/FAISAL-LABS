@@ -42,7 +42,11 @@ vi.stubGlobal('ResizeObserver', MockResizeObserver);
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
-  localStorage.clear();
+  try {
+    localStorage.clear();
+  } catch {
+    // Storage may be unavailable in blocked-storage or private-mode contexts.
+  }
   document.documentElement.className = '';
   document.documentElement.removeAttribute('dir');
   document.documentElement.removeAttribute('lang');
