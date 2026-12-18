@@ -237,13 +237,15 @@ const InteractiveCanvas: React.FC = () => {
     const handleMouseMove = (e: MouseEvent) => {
       if (isReducedMotion) return;
       const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    };
-
-    const handleMouseLeave = () => {
-      mouse.x = null;
-      mouse.y = null;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (rect.width > 0 && rect.height > 0 && x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+        mouse.x = x;
+        mouse.y = y;
+      } else {
+        mouse.x = null;
+        mouse.y = null;
+      }
     };
 
     const handleVisibilityChange = () => {
@@ -288,7 +290,6 @@ const InteractiveCanvas: React.FC = () => {
 
     window.addEventListener('resize', scheduleResize, { passive: true });
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    canvas.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('visibilitychange', handleVisibilityChange);
     motionQuery.addEventListener('change', handleReducedMotionChange);
 
@@ -304,7 +305,6 @@ const InteractiveCanvas: React.FC = () => {
       themeObserver.disconnect();
       window.removeEventListener('resize', scheduleResize);
       window.removeEventListener('mousemove', handleMouseMove);
-      canvas.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       motionQuery.removeEventListener('change', handleReducedMotionChange);
     };
