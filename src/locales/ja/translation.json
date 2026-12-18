@@ -198,6 +198,11 @@
       "submit": "送信する",
       "guidance": "メールアプリが起動し、送信内容が入力された状態になります。お手数ですが、メールアプリから送信して手続きを完了してください。",
       "retry": "もう一度試す",
+      "copyEmail": "メールアドレスをコピー",
+      "copyMessage": "メッセージをコピー",
+      "copiedEmail": "メールアドレスをコピーしました。",
+      "copiedMessage": "メッセージをコピーしました。",
+      "copyFailed": "自動でコピーできませんでした。手動でコピーしてください。",
       "placeholders": {
         "name": "お名前",
         "email": "you@example.com",

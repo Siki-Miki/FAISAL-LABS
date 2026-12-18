@@ -1,17 +1,61 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FiMail, FiMapPin, FiSend } from 'react-icons/fi';
+import { FiCopy, FiMail, FiMapPin, FiSend } from 'react-icons/fi';
 
 type SubmitStatus = 'idle' | 'awaitingEmail';
+type CopyFeedback = 'idle' | 'email' | 'message' | 'error';
 
 const CONTACT_EMAIL = 'hello@faisallabs.tech';
+
+const openMailtoInSameTab = (mailtoUrl: string) => {
+  const link = document.createElement('a');
+  link.href = mailtoUrl;
+  link.target = '_self';
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+};
+
+const copyTextToClipboard = async (text: string): Promise<boolean> => {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall back to the legacy copy approach below.
+    }
+  }
+
+  const textarea = document.createElement('textarea');
+  const previousFocus =
+    document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+  try {
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '0';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    textarea.remove();
+    previousFocus?.focus();
+  }
+};
 
 const Contact: React.FC = () => {
   const { t } = useTranslation();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
   const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [copyFeedback, setCopyFeedback] = useState<CopyFeedback>('idle');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -32,8 +76,9 @@ const Contact: React.FC = () => {
 
     const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
 
+    setCopyFeedback('idle');
     setStatus('awaitingEmail');
-    window.location.href = mailtoUrl;
+    openMailtoInSameTab(mailtoUrl);
   };
 
   const handleChange = (
@@ -43,7 +88,26 @@ const Contact: React.FC = () => {
   };
 
   const handleRetry = () => {
+    setCopyFeedback('idle');
     setStatus('idle');
+  };
+
+  const handleCopy = async (text: string, target: 'email' | 'message') => {
+    const copied = await copyTextToClipboard(text);
+    setCopyFeedback(copied ? target : 'error');
+  };
+
+  const handleCopyEmail = () => {
+    void handleCopy(CONTACT_EMAIL, 'email');
+  };
+
+  const handleCopyMessage = () => {
+    const messageText = [
+      `${t('contact.form.subject')}: ${formData.subject}`,
+      '',
+      formData.message,
+    ].join('\n');
+    void handleCopy(messageText, 'message');
   };
 
   return (
@@ -186,15 +250,46 @@ const Contact: React.FC = () => {
 
               <div aria-live="polite" role="status">
                 {status === 'awaitingEmail' && (
-                  <div className="rounded-lg border border-primary/30 bg-primary/10 p-4 text-sm text-foreground space-y-2">
+                  <div className="rounded-lg border border-primary/30 bg-primary/10 p-4 text-sm text-foreground space-y-3">
                     <p>{t('contact.form.guidance')}</p>
-                    <button
-                      type="button"
-                      onClick={handleRetry}
-                      className="text-primary font-medium hover:underline"
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10
+                                   px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20
+                                   transition-colors duration-300"
+                      >
+                        <FiCopy className="w-3.5 h-3.5" aria-hidden="true" />
+                        {t('contact.form.copyEmail')}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleCopyMessage}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10
+                                   px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20
+                                   transition-colors duration-300"
+                      >
+                        <FiCopy className="w-3.5 h-3.5" aria-hidden="true" />
+                        {t('contact.form.copyMessage')}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleRetry}
+                        className="px-2 py-1.5 text-xs font-medium text-primary hover:underline"
+                      >
+                        {t('contact.form.retry')}
+                      </button>
+                    </div>
+                    <p
+                      aria-live="polite"
+                      role="status"
+                      className="min-h-[1rem] text-xs text-primary"
                     >
-                      {t('contact.form.retry')}
-                    </button>
+                      {copyFeedback === 'email' && t('contact.form.copiedEmail')}
+                      {copyFeedback === 'message' && t('contact.form.copiedMessage')}
+                      {copyFeedback === 'error' && t('contact.form.copyFailed')}
+                    </p>
                   </div>
                 )}
               </div>

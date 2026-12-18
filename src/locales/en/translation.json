@@ -198,6 +198,11 @@
       "submit": "Send Message",
       "guidance": "Your email app will open with your message ready to send. Please send it from there to complete your request.",
       "retry": "Try again",
+      "copyEmail": "Copy email address",
+      "copyMessage": "Copy message",
+      "copiedEmail": "Email address copied to clipboard.",
+      "copiedMessage": "Message copied to clipboard.",
+      "copyFailed": "Could not copy automatically. Please copy it manually.",
       "placeholders": {
         "name": "Your full name",
         "email": "you@example.com",
