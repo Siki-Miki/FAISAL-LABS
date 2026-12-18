@@ -8,7 +8,9 @@ import { getScrollBehavior } from '@/utils/helpers';
 const Navigation: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { toggleTheme, isDark } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.scrollY > 50 : false
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
 
@@ -34,9 +36,42 @@ const Navigation: React.FC = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setLangDropdownOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileMenuOpen]);
+
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen((open) => !open);
+    setLangDropdownOpen(false);
+  };
+
+  const toggleLangDropdown = () => {
+    setLangDropdownOpen((open) => !open);
+    setMobileMenuOpen(false);
+  };
 
   const handleLangChange = (langCode: string) => {
     i18n.changeLanguage(langCode);
@@ -49,6 +84,11 @@ const Navigation: React.FC = () => {
       element.scrollIntoView({ behavior: getScrollBehavior() });
     }
     setMobileMenuOpen(false);
+  };
+
+  const handleAnchorClick = (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    scrollToSection(href);
   };
 
   return (
@@ -81,14 +121,15 @@ const Navigation: React.FC = () => {
             {/* Desktop Nav */}
             <div className="hidden lg:flex items-center gap-8">
               {navItems.map((item) => (
-                <m.button
+                <m.a
                   key={item.key}
-                  onClick={() => scrollToSection(item.href)}
+                  href={item.href}
+                  onClick={handleAnchorClick(item.href)}
                   className="text-sm font-medium uppercase tracking-wider text-foreground hover:text-primary transition-colors duration-300"
                   whileHover={{ y: -2 }}
                 >
                   {item.label}
-                </m.button>
+                </m.a>
               ))}
             </div>
 
@@ -96,36 +137,41 @@ const Navigation: React.FC = () => {
             <div className="flex items-center gap-3">
               {/* Theme Toggle */}
               <m.button
+                type="button"
                 onClick={toggleTheme}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 className="w-9 h-9 rounded-full flex items-center justify-center
-                           bg-primary/100 hover:bg-transparent transition-colors duration-300"
+                           bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-300"
                 aria-label={isDark ? t('aria.switchToLight') : t('aria.switchToDark')}
               >
                 {isDark ? (
-                  <FiSun className="w-4 h-4 text-foreground" />
+                  <FiSun className="w-4 h-4 text-primary-foreground" aria-hidden="true" />
                 ) : (
-                  <FiMoon className="w-4 h-4 text-foreground" />
+                  <FiMoon className="w-4 h-4 text-primary-foreground" aria-hidden="true" />
                 )}
               </m.button>
 
               {/* Language Switcher */}
               <div className="relative">
                 <m.button
-                  onClick={() => setLangDropdownOpen(!langDropdownOpen)}
+                  type="button"
+                  onClick={toggleLangDropdown}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   className="w-9 h-9 rounded-full flex items-center justify-center
-                             bg-primary/100 hover:bg-transparent transition-colors duration-300"
+                             bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-300"
                   aria-label={t('aria.changeLanguage')}
+                  aria-expanded={langDropdownOpen}
+                  aria-controls="language-menu"
                 >
-                  <FiGlobe className="w-4 h-4 text-foreground" />
+                  <FiGlobe className="w-4 h-4 text-primary-foreground" aria-hidden="true" />
                 </m.button>
 
                 <AnimatePresence>
                   {langDropdownOpen && (
                     <m.div
+                      id="language-menu"
                       initial={{ opacity: 0, y: -10, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -10, scale: 0.95 }}
@@ -136,6 +182,7 @@ const Navigation: React.FC = () => {
                       {languages.map((lang) => (
                         <button
                           key={lang.code}
+                          type="button"
                           onClick={() => handleLangChange(lang.code)}
                           className={`w-full text-start px-4 py-2.5 text-sm transition-colors duration-200
                                      hover:bg-primary/20 flex items-center gap-3
@@ -154,28 +201,31 @@ const Navigation: React.FC = () => {
               </div>
 
               {/* CTA Button */}
-              <m.button
-                onClick={() => scrollToSection('#contact')}
+              <m.a
+                href="#contact"
+                onClick={handleAnchorClick('#contact')}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="hidden md:flex btn-primary text-sm"
               >
                 {t('nav.getStarted')}
-              </m.button>
+              </m.a>
 
               {/* Mobile Menu Toggle */}
               <m.button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                type="button"
+                onClick={toggleMobileMenu}
                 whileTap={{ scale: 0.9 }}
                 className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center
-                           bg-primary/100 hover:bg-transparent transition-colors duration-300"
+                           bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-300"
                 aria-label={t('aria.toggleMenu')}
                 aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-menu"
               >
                 {mobileMenuOpen ? (
-                  <FiX className="w-5 h-5 text-foreground" />
+                  <FiX className="w-5 h-5 text-primary-foreground" aria-hidden="true" />
                 ) : (
-                  <FiMenu className="w-5 h-5 text-foreground" />
+                  <FiMenu className="w-5 h-5 text-primary-foreground" aria-hidden="true" />
                 )}
               </m.button>
             </div>
@@ -187,6 +237,7 @@ const Navigation: React.FC = () => {
       <AnimatePresence>
         {mobileMenuOpen && (
           <m.div
+            id="mobile-menu"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -195,26 +246,28 @@ const Navigation: React.FC = () => {
           >
             <div className="container-main py-8 flex flex-col gap-6">
               {navItems.map((item, index) => (
-                <m.button
+                <m.a
                   key={item.key}
+                  href={item.href}
                   initial={{ opacity: 0, x: isRTL ? 20 : -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  onClick={() => scrollToSection(item.href)}
+                  onClick={handleAnchorClick(item.href)}
                   className="text-2xl font-medium text-foreground hover:text-primary transition-colors duration-300 text-start"
                 >
                   {item.label}
-                </m.button>
+                </m.a>
               ))}
-              <m.button
+              <m.a
+                href="#contact"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
-                onClick={() => scrollToSection('#contact')}
+                onClick={handleAnchorClick('#contact')}
                 className="btn-primary mt-4 text-center"
               >
                 {t('nav.getStarted')}
-              </m.button>
+              </m.a>
             </div>
           </m.div>
         )}
@@ -224,6 +277,7 @@ const Navigation: React.FC = () => {
       {langDropdownOpen && (
         <div
           className="fixed inset-0 z-[45]"
+          aria-hidden="true"
           onClick={() => setLangDropdownOpen(false)}
         />
       )}
