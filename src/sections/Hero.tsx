@@ -9,17 +9,14 @@ const Hero: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <section 
-      id="hero" 
-      className="relative w-full h-screen overflow-hidden bg-transparent text-[var(--color-text)] transition-colors duration-500"
+    <section
+      id="hero"
+      className="relative flex min-h-svh w-full items-center overflow-hidden bg-transparent text-[var(--color-text)] transition-colors duration-500"
     >
-      {/* 2. وضع الكومبوننت الجديد هنا ليكون في الخلفية */}
       <InteractiveCanvas />
 
-      <div className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-b from-transparent to-transparent" />
-
       {/* Content Layer */}
-      <div className="relative z-[3] h-full flex items-center">
+      <div className="relative z-[3] w-full py-24 md:py-28">
         <div className="container mx-auto px-6 md:px-12">
           <m.div
             initial={{ opacity: 0, y: 20 }}
