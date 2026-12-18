@@ -129,10 +129,7 @@ const Contact: React.FC = () => {
               {t('contact.label')}
             </p>
 
-            <h2
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6"
-              style={{ letterSpacing: '-1.5px' }}
-            >
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 tracking-heading">
               {t('contact.title')}
             </h2>
 

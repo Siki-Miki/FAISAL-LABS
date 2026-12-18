@@ -49,10 +49,7 @@ const FAQ: React.FC = () => {
             <p className="text-sm uppercase tracking-[0.3em] text-primary mb-4">
               {t('faq.label')}
             </p>
-            <h2
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight"
-              style={{ letterSpacing: '-1.5px' }}
-            >
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight tracking-heading">
               {t('faq.title')}
             </h2>
           </m.div>
@@ -71,10 +68,10 @@ const FAQ: React.FC = () => {
               >
                 <button
                   onClick={() => toggleQuestion(index)}
-                  className="w-full flex items-center justify-between p-5 text-left group"
+                  className="w-full flex items-center justify-between p-5 text-start group"
                   aria-expanded={openIndex === index}
                 >
-                  <span className="text-foreground font-medium pr-4 group-hover:text-primary transition-colors duration-300">
+                  <span className="text-foreground font-medium pe-4 group-hover:text-primary transition-colors duration-300">
                     {item.question}
                   </span>
                   <span

@@ -257,6 +257,18 @@
   }
 }
 
+.tracking-heading {
+  letter-spacing: -1.5px;
+}
+
+/* Negative tracking breaks connected Arabic script and Japanese glyph spacing. */
+:lang(ar) .tracking-heading,
+:lang(ja) .tracking-heading,
+:lang(ar) .tracking-tight,
+:lang(ja) .tracking-tight {
+  letter-spacing: 0;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
