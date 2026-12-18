@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
 const Projects: React.FC = () => {
@@ -33,16 +33,16 @@ const Projects: React.FC = () => {
       <div className="container-main">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
           >
             {t('projects.label')}
-          </motion.p>
+          </m.p>
 
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5}}
@@ -50,22 +50,22 @@ const Projects: React.FC = () => {
             style={{ letterSpacing: '-1.5px' }}
           >
             {t('projects.title')}
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
             className="text-lg text-primary leading-relaxed"
           >
             {t('projects.subtitle')}
-          </motion.p>
+          </m.p>
         </div>
 
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
-            <motion.div
+            <m.div
               key={project.title}
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -114,7 +114,7 @@ const Projects: React.FC = () => {
                   {project.description}
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { prefersReducedMotion } from '@/utils/helpers';
 
 interface AnimatedCounterProps {
   end: number;
@@ -19,6 +20,11 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 
   useEffect(() => {
     if (!isInView) return;
+
+    if (prefersReducedMotion()) {
+      setCount(end);
+      return;
+    }
 
     let startTime: number | null = null;
     let animationFrame: number;
@@ -75,16 +81,16 @@ const Statistics: React.FC = () => {
       <div className="container-main relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
           >
             {t('statistics.label')}
-          </motion.p>
+          </m.p>
 
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -92,13 +98,13 @@ const Statistics: React.FC = () => {
             style={{ letterSpacing: '-1.5px' }}
           >
             {t('statistics.title')}
-          </motion.h2>
+          </m.h2>
         </div>
 
         {/* Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {stats.map((stat, index) => (
-            <motion.div
+            <m.div
               key={stat.label}
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -119,7 +125,7 @@ const Statistics: React.FC = () => {
                 )}
               </div>
               <p className="text-sm text-foreground uppercase tracking-wider">{stat.label}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

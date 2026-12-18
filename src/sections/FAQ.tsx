@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { m, useInView, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiPlus, FiMinus } from 'react-icons/fi';
 
@@ -41,7 +41,7 @@ const FAQ: React.FC = () => {
       <div className="container-main">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left - Header */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
@@ -55,10 +55,10 @@ const FAQ: React.FC = () => {
             >
               {t('faq.title')}
             </h2>
-          </motion.div>
+          </m.div>
 
           {/* Right - Questions */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -94,7 +94,7 @@ const FAQ: React.FC = () => {
 
                 <AnimatePresence initial={false}>
                   {openIndex === index && (
-                    <motion.div
+                    <m.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -107,12 +107,12 @@ const FAQ: React.FC = () => {
                           {item.answer}
                         </p>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

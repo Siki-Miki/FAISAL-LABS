@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import Navigation from '@/components/Navigation';
@@ -37,27 +38,31 @@ const App: React.FC = () => {
 
   return (
     <ThemeProvider>
-      <div className={fontClass}>
-        <ScrollProgress />
-        <Navigation />
+      <LazyMotion features={domAnimation} strict>
+        <MotionConfig reducedMotion="user">
+          <div className={fontClass}>
+            <ScrollProgress />
+            <Navigation />
 
-        <main>
-          <Hero />
-          <About />
-          <Services />
-          <WhyChooseUs />
-          <Technologies />
-          <Statistics />
-          <Projects />
-          <Team />
-          <Testimonials />
-          <FAQ />
-          <Contact />
-        </main>
+            <main>
+              <Hero />
+              <About />
+              <Services />
+              <WhyChooseUs />
+              <Technologies />
+              <Statistics />
+              <Projects />
+              <Team />
+              <Testimonials />
+              <FAQ />
+              <Contact />
+            </main>
 
-        <Footer />
-        <ScrollToTop />
-      </div>
+            <Footer />
+            <ScrollToTop />
+          </div>
+        </MotionConfig>
+      </LazyMotion>
     </ThemeProvider>
   );
 };

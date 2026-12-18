@@ -1,7 +1,8 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import InteractiveCanvas from './InteractiveCanvas';
+import { getScrollBehavior } from '@/utils/helpers';
 import { FiGithub, FiLinkedin, FiTwitter, FiArrowUp } from 'react-icons/fi';
 
 const Footer: React.FC = () => {
@@ -20,11 +21,11 @@ const Footer: React.FC = () => {
   ];
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: getScrollBehavior() });
   };
 
   const scrollToSection = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    document.querySelector(href)?.scrollIntoView({ behavior: getScrollBehavior() });
   };
 
   return (
@@ -43,17 +44,17 @@ const Footer: React.FC = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <motion.h3
+            <m.h3
               whileHover={{ scale: 1.02 }}
               className="text-2xl font-bold text-foreground mb-4 cursor-default"
             >
               FAISAL <span className="text-primary">LABS</span>
-            </motion.h3>
+            </m.h3>
             <p className="text-primary max-w-sm mb-6">
               {t('footer.tagline')}
             </p>
             <div className="flex gap-3">
-              <motion.a
+              <m.a
                 href="https://github.com/SikiMiki"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -64,8 +65,8 @@ const Footer: React.FC = () => {
                 aria-label="GitHub"
               >
                 <FiGithub className="w-5 h-5 text-foreground" />
-              </motion.a>
-              <motion.a
+              </m.a>
+              <m.a
                 href="https://www.linkedin.com/in/ali-abboud-228578409/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -76,8 +77,8 @@ const Footer: React.FC = () => {
                 aria-label="LinkedIn"
               >
                 <FiLinkedin className="w-5 h-5 text-foreground" />
-              </motion.a>
-              <motion.a
+              </m.a>
+              <m.a
                 href="https://x.com/alicoo_abboud"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -88,7 +89,7 @@ const Footer: React.FC = () => {
                 aria-label="Twitter"
               >
                 <FiTwitter className="w-5 h-5 text-foreground" />
-              </motion.a>
+              </m.a>
             </div>
           </div>
 
@@ -140,7 +141,7 @@ const Footer: React.FC = () => {
           </p>
 
           <div className="flex items-center gap-6">
-            <motion.button
+            <m.button
               onClick={scrollToTop}
               whileHover={{ scale: 1.1, y: -2 }}
               whileTap={{ scale: 0.9 }}
@@ -149,7 +150,7 @@ const Footer: React.FC = () => {
               aria-label={t('scrollToTop')}
             >
               <FiArrowUp className="w-5 h-5 text-primary" />
-            </motion.button>
+            </m.button>
           </div>
         </div>
       </div>

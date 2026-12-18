@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiCpu, FiSearch, FiLayers, FiHeadphones } from 'react-icons/fi';
 
@@ -37,16 +37,16 @@ const WhyChooseUs: React.FC = () => {
         {/* Header */}
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 mb-16">
           <div>
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6 }}
               className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
             >
               {t('whyUs.label')}
-            </motion.p>
+            </m.p>
 
-            <motion.h2
+            <m.h2
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -54,10 +54,10 @@ const WhyChooseUs: React.FC = () => {
               style={{ letterSpacing: '-1.5px' }}
             >
               {t('whyUs.title')}
-            </motion.h2>
+            </m.h2>
           </div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -66,13 +66,13 @@ const WhyChooseUs: React.FC = () => {
             <p className="text-lg text-primary lg:pb-2">
               {t('whyUs.subtitle')}
             </p>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Items Grid */}
         <div className="grid md:grid-cols-2 gap-8">
           {items.map((item, index) => (
-            <motion.div
+            <m.div
               key={item.title}
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -101,7 +101,7 @@ const WhyChooseUs: React.FC = () => {
               {index < items.length - 1 && (
                 <div className="h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent mt-6" />
               )}
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

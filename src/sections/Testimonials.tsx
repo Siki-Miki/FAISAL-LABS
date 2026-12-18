@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiStar } from 'react-icons/fi';
 
@@ -37,16 +37,16 @@ const Testimonials: React.FC = () => {
       <div className="container-main">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
           >
             {t('testimonials.label')}
-          </motion.p>
+          </m.p>
 
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -54,22 +54,22 @@ const Testimonials: React.FC = () => {
             style={{ letterSpacing: '-1.5px' }}
           >
             {t('testimonials.title')}
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-lg text-primary leading-relaxed"
           >
             {t('testimonials.subtitle')}
-          </motion.p>
+          </m.p>
         </div>
 
         {/* Testimonials Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((testimonial) => (
-            <motion.div
+            <m.div
               key={testimonial.name}
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -102,7 +102,7 @@ const Testimonials: React.FC = () => {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

@@ -1,7 +1,16 @@
+export const prefersReducedMotion = (): boolean => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+};
+
+export const getScrollBehavior = (): ScrollBehavior => {
+  return prefersReducedMotion() ? 'auto' : 'smooth';
+};
+
 export const scrollToSection = (sectionId: string) => {
   const element = document.getElementById(sectionId);
   if (element) {
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    element.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
   }
 };
 
@@ -14,11 +23,6 @@ export const formatNumber = (num: number): string => {
     return (num / 1000).toFixed(0) + 'K';
   }
   return num.toString();
-};
-
-export const prefersReducedMotion = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 };
 
 export const throttle = <T extends (...args: unknown[]) => void>(

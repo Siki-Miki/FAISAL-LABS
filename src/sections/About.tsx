@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiCpu, FiShield, FiZap } from 'react-icons/fi';
 
@@ -30,19 +30,19 @@ const About: React.FC = () => {
     <section id="about" className="section-padding relative" ref={ref}>
       <div className="container-main">
         {/* Label */}
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
         >
           {t('about.label')}
-        </motion.p>
+        </m.p>
 
         {/* Main Content */}
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Left - Title */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -53,10 +53,10 @@ const About: React.FC = () => {
             >
               {t('about.title')}
             </h2>
-          </motion.div>
+          </m.div>
 
           {/* Right - Description */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -68,22 +68,22 @@ const About: React.FC = () => {
             <p className="text-base text-foreground/70 leading-relaxed">
               {t('about.mission')}
             </p>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Values */}
-        <motion.h3
+        <m.h3
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.6 }}
           className="text-xl font-semibold text-foreground mt-20 mb-10"
         >
           {t('about.values.title')}
-        </motion.h3>
+        </m.h3>
 
         <div className="grid md:grid-cols-3 gap-6">
           {values.map((value) => (
-            <motion.div
+            <m.div
               key={value.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -96,7 +96,7 @@ const About: React.FC = () => {
             </div>
       <h4 className="text-lg font-semibold text-foreground mb-2">{value.title}</h4>
       <p className="text-sm text-muted-foreground leading-relaxed">{value.description}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

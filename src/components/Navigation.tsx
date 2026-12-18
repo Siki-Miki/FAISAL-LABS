@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiMenu, FiX, FiSun, FiMoon, FiGlobe } from 'react-icons/fi';
 import { useTheme } from '@/contexts/ThemeContext';
+import { getScrollBehavior } from '@/utils/helpers';
 
 const Navigation: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -45,14 +46,14 @@ const Navigation: React.FC = () => {
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: getScrollBehavior() });
     }
     setMobileMenuOpen(false);
   };
 
   return (
     <>
-      <motion.nav
+      <m.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -63,11 +64,11 @@ const Navigation: React.FC = () => {
         <div className="container-main">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
-            <motion.a
+            <m.a
               href="#hero"
               onClick={(e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: getScrollBehavior() });
               }}
               className="flex items-center gap-2"
               whileHover={{ scale: 1.02 }}
@@ -75,26 +76,26 @@ const Navigation: React.FC = () => {
               <span className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
                 FAISAL <span className="text-primary">LABS</span>
               </span>
-            </motion.a>
+            </m.a>
 
             {/* Desktop Nav */}
             <div className="hidden lg:flex items-center gap-8">
               {navItems.map((item) => (
-                <motion.button
+                <m.button
                   key={item.key}
                   onClick={() => scrollToSection(item.href)}
                   className="text-sm font-medium uppercase tracking-wider text-foreground hover:text-primary transition-colors duration-300"
                   whileHover={{ y: -2 }}
                 >
                   {item.label}
-                </motion.button>
+                </m.button>
               ))}
             </div>
 
             {/* Right Side Controls */}
             <div className="flex items-center gap-3">
               {/* Theme Toggle */}
-              <motion.button
+              <m.button
                 onClick={toggleTheme}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -107,11 +108,11 @@ const Navigation: React.FC = () => {
                 ) : (
                   <FiMoon className="w-4 h-4 text-foreground" />
                 )}
-              </motion.button>
+              </m.button>
 
               {/* Language Switcher */}
               <div className="relative">
-                <motion.button
+                <m.button
                   onClick={() => setLangDropdownOpen(!langDropdownOpen)}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
@@ -120,11 +121,11 @@ const Navigation: React.FC = () => {
                   aria-label={t('aria.changeLanguage')}
                 >
                   <FiGlobe className="w-4 h-4 text-foreground" />
-                </motion.button>
+                </m.button>
 
                 <AnimatePresence>
                   {langDropdownOpen && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, y: -10, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -10, scale: 0.95 }}
@@ -147,23 +148,23 @@ const Navigation: React.FC = () => {
                           {lang.label}
                         </button>
                       ))}
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
 
               {/* CTA Button */}
-              <motion.button
+              <m.button
                 onClick={() => scrollToSection('#contact')}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="hidden md:flex btn-primary text-sm"
               >
                 {t('nav.getStarted')}
-              </motion.button>
+              </m.button>
 
               {/* Mobile Menu Toggle */}
-              <motion.button
+              <m.button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 whileTap={{ scale: 0.9 }}
                 className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center
@@ -176,16 +177,16 @@ const Navigation: React.FC = () => {
                 ) : (
                   <FiMenu className="w-5 h-5 text-foreground" />
                 )}
-              </motion.button>
+              </m.button>
             </div>
           </div>
         </div>
-      </motion.nav>
+      </m.nav>
 
       {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -194,7 +195,7 @@ const Navigation: React.FC = () => {
           >
             <div className="container-main py-8 flex flex-col gap-6">
               {navItems.map((item, index) => (
-                <motion.button
+                <m.button
                   key={item.key}
                   initial={{ opacity: 0, x: isRTL ? 20 : -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -203,9 +204,9 @@ const Navigation: React.FC = () => {
                   className="text-2xl font-medium text-foreground hover:text-primary transition-colors duration-300 text-start"
                 >
                   {item.label}
-                </motion.button>
+                </m.button>
               ))}
-              <motion.button
+              <m.button
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
@@ -213,9 +214,9 @@ const Navigation: React.FC = () => {
                 className="btn-primary mt-4 text-center"
               >
                 {t('nav.getStarted')}
-              </motion.button>
+              </m.button>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

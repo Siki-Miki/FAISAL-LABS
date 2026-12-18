@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import {
   FiShield,
@@ -67,16 +67,16 @@ const Services: React.FC = () => {
       <div className="container-main relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
           >
             {t('services.label')}
-          </motion.p>
+          </m.p>
 
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -84,22 +84,22 @@ const Services: React.FC = () => {
             style={{ letterSpacing: '-1.5px' }}
           >
             {t('services.title')}
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-lg text-primary leading-relaxed"
           >
             {t('services.subtitle')}
-          </motion.p>
+          </m.p>
         </div>
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
-            <motion.div
+            <m.div
               key={service.title}
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -140,7 +140,7 @@ const Services: React.FC = () => {
                   }}
                 />
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

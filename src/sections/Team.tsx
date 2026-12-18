@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi';
 
@@ -26,16 +26,16 @@ const Team: React.FC = () => {
       <div className="container-main">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
           >
             {t('team.label')}
-          </motion.p>
+          </m.p>
 
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -43,22 +43,22 @@ const Team: React.FC = () => {
             style={{ letterSpacing: '-1.5px' }}
           >
             {t('team.title')}
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.1, delay: 0.4 }}
             className="text-lg text-primary leading-relaxed"
           >
             {t('team.subtitle')}
-          </motion.p>
+          </m.p>
         </div>
 
         {/* Team Grid - Centered for single member */}
         <div className="flex justify-center">
           {members.map((member) => (
-            <motion.div
+            <m.div
               key={member.name}
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -99,7 +99,7 @@ const Team: React.FC = () => {
 
                 {/* Social Links */}
                 <div className="flex justify-center gap-4">
-                  <motion.a
+                  <m.a
                     href={member.socials.github}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -110,8 +110,8 @@ const Team: React.FC = () => {
                     aria-label="GitHub"
                   >
                     <FiGithub className="w-5 h-5 text-foreground" />
-                  </motion.a>
-                  <motion.a
+                  </m.a>
+                  <m.a
                     href={member.socials.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -122,8 +122,8 @@ const Team: React.FC = () => {
                     aria-label="LinkedIn"
                   >
                     <FiLinkedin className="w-5 h-5 text-foreground" />
-                  </motion.a>
-                  <motion.a
+                  </m.a>
+                  <m.a
                     href={member.socials.twitter}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -134,10 +134,10 @@ const Team: React.FC = () => {
                     aria-label="Twitter"
                   >
                     <FiTwitter className="w-5 h-5 text-foreground" />
-                  </motion.a>
+                  </m.a>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

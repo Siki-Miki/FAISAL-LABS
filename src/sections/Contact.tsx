@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiCopy, FiMail, FiMapPin, FiSend } from 'react-icons/fi';
 
@@ -67,14 +67,19 @@ const Contact: React.FC = () => {
     e.preventDefault();
     if (status !== 'idle') return;
 
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
     const body = [
-      `${t('contact.form.name')}: ${formData.name}`,
-      `${t('contact.form.email')}: ${formData.email}`,
+      `${t('contact.form.name')}: ${name}`,
+      `${t('contact.form.email')}: ${email}`,
       '',
-      formData.message,
+      message,
     ].join('\n');
 
-    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
+    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     setCopyFeedback('idle');
     setStatus('awaitingEmail');
@@ -103,9 +108,9 @@ const Contact: React.FC = () => {
 
   const handleCopyMessage = () => {
     const messageText = [
-      `${t('contact.form.subject')}: ${formData.subject}`,
+      `${t('contact.form.subject')}: ${formData.subject.trim()}`,
       '',
-      formData.message,
+      formData.message.trim(),
     ].join('\n');
     void handleCopy(messageText, 'message');
   };
@@ -115,7 +120,7 @@ const Contact: React.FC = () => {
       <div className="container-main">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left - Info */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
@@ -166,10 +171,10 @@ const Contact: React.FC = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Right - Form */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -187,6 +192,8 @@ const Contact: React.FC = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
+                    maxLength={100}
+                    autoComplete="name"
                     className="w-full px-4 py-3 rounded-lg bg-foreground/5 border border-primary/20
                                text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:border-primary/50
                                focus:ring-1 focus:ring-primary/30 transition-all duration-300"
@@ -204,6 +211,8 @@ const Contact: React.FC = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
+                    maxLength={254}
+                    autoComplete="email"
                     className="w-full px-4 py-3 rounded-lg bg-foreground/5 border border-primary/20
                                text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:border-primary/50
                                focus:ring-1 focus:ring-primary/30 transition-all duration-300"
@@ -223,6 +232,7 @@ const Contact: React.FC = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
+                  maxLength={150}
                   className="w-full px-4 py-3 rounded-lg bg-foreground/5 border border-primary/20
                              text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:border-primary/50
                              focus:ring-1 focus:ring-primary/30 transition-all duration-300"
@@ -240,6 +250,7 @@ const Contact: React.FC = () => {
                   value={formData.message}
                   onChange={handleChange}
                   required
+                  maxLength={2000}
                   rows={5}
                   className="w-full px-4 py-3 rounded-lg bg-foreground/5 border border-primary/20
                              text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:border-primary/50
@@ -294,7 +305,7 @@ const Contact: React.FC = () => {
                 )}
               </div>
 
-              <motion.button
+              <m.button
                 type="submit"
                 disabled={status !== 'idle'}
                 whileHover={status === 'idle' ? { scale: 1.02 } : undefined}
@@ -304,9 +315,9 @@ const Contact: React.FC = () => {
               >
                 <FiSend className="w-4 h-4" />
                 {t('contact.form.submit')}
-              </motion.button>
+              </m.button>
             </form>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
