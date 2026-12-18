@@ -2,11 +2,10 @@ import React, { useRef, useState } from 'react';
 import { m, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiCopy, FiMail, FiMapPin, FiSend } from 'react-icons/fi';
+import { CONTACT_EMAIL } from '@/constants/contact';
 
 type SubmitStatus = 'idle' | 'awaitingEmail';
 type CopyFeedback = 'idle' | 'email' | 'message' | 'error';
-
-const CONTACT_EMAIL = 'hello@faisallabs.tech';
 
 const openMailtoInSameTab = (mailtoUrl: string) => {
   const link = document.createElement('a');
@@ -65,7 +64,6 @@ const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (status !== 'idle') return;
 
     const name = formData.name.trim();
     const email = formData.email.trim();
@@ -151,7 +149,7 @@ const Contact: React.FC = () => {
                     href={`mailto:${CONTACT_EMAIL}`}
                     className="text-foreground font-medium hover:text-primary transition-colors duration-300"
                   >
-                    {t('contact.info.email')}
+                    {CONTACT_EMAIL}
                   </a>
                 </div>
               </div>
@@ -310,11 +308,9 @@ const Contact: React.FC = () => {
 
               <m.button
                 type="submit"
-                disabled={status !== 'idle'}
-                whileHover={status === 'idle' ? { scale: 1.02 } : undefined}
-                whileTap={status === 'idle' ? { scale: 0.98 } : undefined}
-                className="w-full btn-primary flex items-center justify-center gap-2
-                           disabled:opacity-60 disabled:cursor-not-allowed"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="w-full btn-primary flex items-center justify-center gap-2"
               >
                 <FiSend className="w-4 h-4" aria-hidden="true" />
                 {t('contact.form.submit')}
