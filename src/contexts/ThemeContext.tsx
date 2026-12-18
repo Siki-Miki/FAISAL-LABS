@@ -22,8 +22,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const root = document.documentElement;
       if (root.classList.contains('light')) return 'light';
       if (root.classList.contains('dark')) return 'dark';
-      const stored = localStorage.getItem('faisal-labs-theme');
-      if (stored === 'light' || stored === 'dark') return stored;
+      try {
+        const stored = localStorage.getItem('faisal-labs-theme');
+        if (stored === 'light' || stored === 'dark') return stored;
+      } catch {
+        // Ignore storage errors and fall back to the system preference.
+      }
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     return 'dark';
@@ -36,7 +40,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.classList.remove('dark', 'light');
     root.classList.add(theme);
     root.style.colorScheme = theme;
-    localStorage.setItem('faisal-labs-theme', theme);
+    try {
+      localStorage.setItem('faisal-labs-theme', theme);
+    } catch {
+      // Ignore storage errors; the theme still applies to the document.
+    }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
