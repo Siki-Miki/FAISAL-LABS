@@ -21,13 +21,14 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   useEffect(() => {
     if (!isInView) return;
 
+    let animationFrame: number;
+
     if (prefersReducedMotion()) {
-      setCount(end);
-      return;
+      animationFrame = requestAnimationFrame(() => setCount(end));
+      return () => cancelAnimationFrame(animationFrame);
     }
 
     let startTime: number | null = null;
-    let animationFrame: number;
 
     const animate = (timestamp: number) => {
       if (startTime === null) startTime = timestamp;
