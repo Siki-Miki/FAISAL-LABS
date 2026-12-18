@@ -35,9 +35,13 @@ pnpm audit --prod # فحص الثغرات في حزم الإنتاج
 الاختبارات موجودة في `src/test/` وتغطي:
 
 - اللغة والاتجاه (`lang` / `dir`) في `App` وi18n.
-- تبديل الثيم وحفظه في `localStorage`.
+- تبديل الثيم وحفظه في `localStorage` وحالات التخزين المحظور.
 - نموذج التواصل وبناء رابط `mailto:` والنسخ إلى الحافظة.
 - فتح وإغلاق عناصر FAQ.
+- دورة حياة Canvas وإيقاف الرسم خارج الرؤية وتخزين الحدود والإعداد الخفيف.
+- Navigation والتنقل عبر الروابط وتبديل اللغة.
+- تطابق مفاتيح الترجمات وplaceholders بين اللغات الأربع.
+- عدادات Statistics العشرية وقياسات Hero.
 
 ## المسار الأساسي (`base`) واسم المستودع
 
@@ -78,6 +82,21 @@ pnpm deploy:gh
 - `<meta http-equiv="Content-Security-Policy">` مع هاش SHA-256 لسكربت الثيم المضمّن (لأن GitHub Pages لا يدعم ترويسات HTTP مخصصة).
 - تقسيم الحزم (`manualChunks`) إلى `react-vendor` و`framer-motion` و`i18n` و`icons`.
 - ضغط أصول مثل `logo.webp` (1092×1024) مع الحفاظ على أبعادها وجودتها.
+
+## التكامل المستمر والنشر التلقائي (GitHub Actions)
+
+يوجد الـ workflow في `.github/workflows/ci.yml` ويعمل عند:
+
+- الدفع (`push`) إلى الفرع `main`.
+- طلبات السحب (`pull_request`) إلى الفرع `main`.
+- التشغيل اليدوي (`workflow_dispatch`).
+
+ويضم وظيفتين:
+
+1. `quality`: تثبيت الحزم عبر `pnpm install --frozen-lockfile` ثم تشغيل `pnpm lint` و`pnpm typecheck` و`pnpm test` و`pnpm build` على Node.js 22 LTS (إصدار pnpm مأخوذ من `packageManager` في `package.json`)، ثم رفع مجلد `dist` كـ artifact.
+2. `deploy`: يعمل بعد نجاح `quality` فقط عند الدفع إلى `main` أو التشغيل اليدوي من `main`، وينشر `dist` إلى فرع `gh-pages` باستخدام `GITHUB_TOKEN` وصلاحية `contents: write`.
+
+يبقى إعداد GitHub Pages على المصدر **Deploy from a branch → `gh-pages` / (root)** كما هو موضح أعلاه، ويمكن دائماً النشر اليدوي عبر `pnpm deploy:gh`.
 
 ## بنية مختصرة
 
