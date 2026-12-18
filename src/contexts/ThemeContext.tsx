@@ -19,6 +19,9 @@ export const useTheme = () => useContext(ThemeContext);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
+      const root = document.documentElement;
+      if (root.classList.contains('light')) return 'light';
+      if (root.classList.contains('dark')) return 'dark';
       const stored = localStorage.getItem('faisal-labs-theme');
       if (stored === 'light' || stored === 'dark') return stored;
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -32,6 +35,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const root = document.documentElement;
     root.classList.remove('dark', 'light');
     root.classList.add(theme);
+    root.style.colorScheme = theme;
     localStorage.setItem('faisal-labs-theme', theme);
   }, [theme]);
 

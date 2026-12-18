@@ -11,8 +11,8 @@ const Navigation: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
 
-  const currentLang = i18n.language;
-  const isRTL = currentLang === 'ar';
+  const currentLang = i18n.resolvedLanguage ?? 'en';
+  const isRTL = i18n.dir(currentLang) === 'rtl';
 
   const navItems = [
     { key: 'platform', label: t('nav.platform'), href: '#about' },
@@ -26,7 +26,7 @@ const Navigation: React.FC = () => {
     { code: 'en', label: 'English', flag: 'EN' },
     { code: 'ar', label: 'العربية', flag: 'AR' },
     { code: 'ru', label: 'Русский', flag: 'RU' },
-    { code: 'jp', label: '日本語', flag: 'JP' },
+    { code: 'ja', label: '日本語', flag: 'JP' },
   ];
 
   useEffect(() => {
@@ -36,10 +36,6 @@ const Navigation: React.FC = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
-  }, [isRTL]);
 
   const handleLangChange = (langCode: string) => {
     i18n.changeLanguage(langCode);
@@ -68,7 +64,7 @@ const Navigation: React.FC = () => {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <motion.a
-              href="#"
+              href="#hero"
               onClick={(e) => {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -76,7 +72,7 @@ const Navigation: React.FC = () => {
               className="flex items-center gap-2"
               whileHover={{ scale: 1.02 }}
             >
-              <span className="text-xl md:text-2xl font-bold tracking-tight text-text">
+              <span className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
                 FAISAL <span className="text-primary">LABS</span>
               </span>
             </motion.a>
@@ -87,7 +83,7 @@ const Navigation: React.FC = () => {
                 <motion.button
                   key={item.key}
                   onClick={() => scrollToSection(item.href)}
-                  className="text-sm font-medium uppercase tracking-wider text-text hover:text-primary transition-colors duration-300"
+                  className="text-sm font-medium uppercase tracking-wider text-foreground hover:text-primary transition-colors duration-300"
                   whileHover={{ y: -2 }}
                 >
                   {item.label}
@@ -104,12 +100,12 @@ const Navigation: React.FC = () => {
                 whileTap={{ scale: 0.9 }}
                 className="w-9 h-9 rounded-full flex items-center justify-center
                            bg-primary/100 hover:bg-transparent transition-colors duration-300"
-                aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+                aria-label={isDark ? t('aria.switchToLight') : t('aria.switchToDark')}
               >
                 {isDark ? (
-                  <FiSun className="w-4 h-4 text-text" />
+                  <FiSun className="w-4 h-4 text-foreground" />
                 ) : (
-                  <FiMoon className="w-4 h-4 text-text" />
+                  <FiMoon className="w-4 h-4 text-foreground" />
                 )}
               </motion.button>
 
@@ -121,9 +117,9 @@ const Navigation: React.FC = () => {
                   whileTap={{ scale: 0.9 }}
                   className="w-9 h-9 rounded-full flex items-center justify-center
                              bg-primary/100 hover:bg-transparent transition-colors duration-300"
-                  aria-label="Change language"
+                  aria-label={t('aria.changeLanguage')}
                 >
-                  <FiGlobe className="w-4 h-4 text-text" />
+                  <FiGlobe className="w-4 h-4 text-foreground" />
                 </motion.button>
 
                 <AnimatePresence>
@@ -133,16 +129,16 @@ const Navigation: React.FC = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -10, scale: 0.95 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full mt-2 right-0 min-w-[140px] rounded-lg overflow-hidden
+                      className="absolute top-full mt-2 end-0 min-w-[140px] rounded-lg overflow-hidden
                                  glass-nav shadow-xl border border-primary/20"
                     >
                       {languages.map((lang) => (
                         <button
                           key={lang.code}
                           onClick={() => handleLangChange(lang.code)}
-                          className={`w-full text-left px-4 py-2.5 text-sm transition-colors duration-200
+                          className={`w-full text-start px-4 py-2.5 text-sm transition-colors duration-200
                                      hover:bg-primary/20 flex items-center gap-3
-                                     ${currentLang === lang.code ? 'text-primary bg-primary/10' : 'text-text'}`}
+                                     ${currentLang === lang.code ? 'text-primary bg-primary/10' : 'text-foreground'}`}
                         >
                           <span className="text-xs font-bold w-6 h-6 rounded-full bg-primary/20 
                                            flex items-center justify-center">
@@ -172,12 +168,13 @@ const Navigation: React.FC = () => {
                 whileTap={{ scale: 0.9 }}
                 className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center
                            bg-primary/100 hover:bg-transparent transition-colors duration-300"
-                aria-label="Toggle menu"
+                aria-label={t('aria.toggleMenu')}
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? (
-                  <FiX className="w-5 h-5 text-text" />
+                  <FiX className="w-5 h-5 text-foreground" />
                 ) : (
-                  <FiMenu className="w-5 h-5 text-text" />
+                  <FiMenu className="w-5 h-5 text-foreground" />
                 )}
               </motion.button>
             </div>
@@ -203,7 +200,7 @@ const Navigation: React.FC = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
                   onClick={() => scrollToSection(item.href)}
-                  className="text-2xl font-medium text-text hover:text-primary transition-colors duration-300 text-left"
+                  className="text-2xl font-medium text-foreground hover:text-primary transition-colors duration-300 text-start"
                 >
                   {item.label}
                 </motion.button>

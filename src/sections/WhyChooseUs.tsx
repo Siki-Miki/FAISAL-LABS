@@ -81,7 +81,7 @@ const WhyChooseUs: React.FC = () => {
             >
               <div className="flex gap-6 p-6 rounded-xl transition-all duration-300 hover:bg-primary/10">
                 <div
-                  className="flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-[primary]/5
+                  className="flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5
                               flex items-center justify-center group-hover:from-primary/30 group-hover:to-primary/10
                               transition-all duration-300"
                 >
@@ -89,17 +89,17 @@ const WhyChooseUs: React.FC = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-[primary] transition-colors duration-300">
+                  <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors duration-300">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-text leading-relaxed">
+                  <p className="text-sm text-foreground leading-relaxed">
                     {item.description}
                   </p>
                 </div>
               </div>
 
               {index < items.length - 1 && (
-                <div className="h-px bg-gradient-to-r from-transparent via-[#388BFF]/20 to-transparent mt-6" />
+                <div className="h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent mt-6" />
               )}
             </motion.div>
           ))}

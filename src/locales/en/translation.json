@@ -83,7 +83,19 @@
   "technologies": {
     "label": "TECH STACK",
     "title": "Technologies We Master",
-    "subtitle": "Modern tools for modern problems"
+    "subtitle": "Modern tools for modern problems",
+    "categories": {
+      "frontend": "Frontend",
+      "language": "Language",
+      "aiml": "AI/ML",
+      "backend": "Backend",
+      "cloud": "Cloud",
+      "devops": "DevOps",
+      "systems": "Systems",
+      "database": "Database",
+      "api": "API",
+      "graphics": "Graphics"
+    }
   },
   "statistics": {
     "label": "BY THE NUMBERS",
@@ -91,13 +103,13 @@
     "projects": "Projects Delivered",
     "uptime": "Uptime Guaranteed",
     "response": "Incident Response",
-    "countries": "Countries Served"
+    "countries": "Countries Served",
+    "minutesUnit": " min"
   },
   "projects": {
     "label": "FEATURED WORK",
     "title": "Selected Projects",
     "subtitle": "Real solutions for real challenges",
-    "viewProject": "View Project",
     "items": {
       "shield": {
         "title": "Shield AI",
@@ -126,7 +138,27 @@
   "testimonials": {
     "label": "TESTIMONIALS",
     "title": "Client Stories",
-    "subtitle": "Trusted by forward-thinking organizations"
+    "subtitle": "Trusted by forward-thinking organizations",
+    "items": {
+      "sarah": {
+        "name": "Sarah Chen",
+        "role": "CTO",
+        "company": "Nexus Finance",
+        "content": "Faisal Labs transformed our security posture. Their AI-driven threat detection reduced our incident response time by 90%. The team's expertise in both cybersecurity and machine learning is truly exceptional."
+      },
+      "marcus": {
+        "name": "Marcus Weber",
+        "role": "Head of Engineering",
+        "company": "CloudFirst Systems",
+        "content": "Working with Faisal Labs on our cloud migration was seamless. They delivered a zero-trust architecture that exceeded our compliance requirements while maintaining peak performance."
+      },
+      "aisha": {
+        "name": "Aisha Patel",
+        "role": "CISO",
+        "company": "MediCore Health",
+        "content": "In healthcare, security is non-negotiable. Faisal Labs built us a HIPAA-compliant infrastructure with quantum-safe encryption. Their research-first approach gives us confidence in every decision."
+      }
+    }
   },
   "faq": {
     "label": "FAQ",
@@ -164,10 +196,19 @@
       "subject": "Subject",
       "message": "Your Message",
       "submit": "Send Message",
-      "success": "Message sent successfully! We'll get back to you soon."
+      "guidance": "Your email app will open with your message ready to send. Please send it from there to complete your request.",
+      "retry": "Try again",
+      "placeholders": {
+        "name": "Your full name",
+        "email": "you@example.com",
+        "subject": "How can we help?",
+        "message": "Tell us about your project..."
+      }
     },
     "info": {
       "title": "Contact Information",
+      "emailLabel": "Email",
+      "locationLabel": "Location",
       "email": "hello@faisallabs.tech",
       "location": "Global · Remote-First"
     }
@@ -176,10 +217,24 @@
     "company": "Faisal Labs",
     "tagline": "Engineering Tomorrow.",
     "rights": "© 2026 Faisal Labs. All rights reserved.",
+    "headings": {
+      "company": "Company",
+      "resources": "Resources"
+    },
     "links": {
-      "privacy": "Privacy Policy",
-      "terms": "Terms of Service"
+      "about": "About",
+      "services": "Services",
+      "projects": "Projects",
+      "team": "Team",
+      "faq": "FAQ",
+      "contact": "Contact"
     }
+  },
+  "aria": {
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "changeLanguage": "Change language",
+    "toggleMenu": "Toggle menu"
   },
   "loading": "Loading...",
   "scrollToTop": "Back to top",

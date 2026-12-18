@@ -8,22 +8,22 @@ const Technologies: React.FC = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   const techs = [
-    { name: 'React', category: 'Frontend' },
-    { name: 'TypeScript', category: 'Language' },
-    { name: 'Python', category: 'AI/ML' },
-    { name: 'TensorFlow', category: 'AI/ML' },
-    { name: 'Node.js', category: 'Backend' },
-    { name: 'AWS', category: 'Cloud' },
-    { name: 'Docker', category: 'DevOps' },
-    { name: 'Kubernetes', category: 'DevOps' },
-    { name: 'Rust', category: 'Systems' },
-    { name: 'Go', category: 'Backend' },
-    { name: 'PostgreSQL', category: 'Database' },
-    { name: 'Redis', category: 'Database' },
-    { name: 'GraphQL', category: 'API' },
-    { name: 'WebGL', category: 'Graphics' },
-    { name: 'Three.js', category: 'Graphics' },
-    { name: 'Tailwind CSS', category: 'Frontend' },
+    { name: 'React', categoryKey: 'frontend' },
+    { name: 'TypeScript', categoryKey: 'language' },
+    { name: 'Python', categoryKey: 'aiml' },
+    { name: 'TensorFlow', categoryKey: 'aiml' },
+    { name: 'Node.js', categoryKey: 'backend' },
+    { name: 'AWS', categoryKey: 'cloud' },
+    { name: 'Docker', categoryKey: 'devops' },
+    { name: 'Kubernetes', categoryKey: 'devops' },
+    { name: 'Rust', categoryKey: 'systems' },
+    { name: 'Go', categoryKey: 'backend' },
+    { name: 'PostgreSQL', categoryKey: 'database' },
+    { name: 'Redis', categoryKey: 'database' },
+    { name: 'GraphQL', categoryKey: 'api' },
+    { name: 'WebGL', categoryKey: 'graphics' },
+    { name: 'Three.js', categoryKey: 'graphics' },
+    { name: 'Tailwind CSS', categoryKey: 'frontend' },
   ];
 
   return (
@@ -74,7 +74,9 @@ const Technologies: React.FC = () => {
               <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors duration-300">
                 {tech.name}
               </p>
-              <p className="text-xs text-primary/100 mt-1">{tech.category}</p>
+              <p className="text-xs text-primary mt-1">
+                {t(`technologies.categories.${tech.categoryKey}`)}
+              </p>
             </motion.div>
           ))}
         </div>

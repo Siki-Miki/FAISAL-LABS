@@ -7,8 +7,24 @@ import { FiGithub, FiLinkedin, FiTwitter, FiArrowUp } from 'react-icons/fi';
 const Footer: React.FC = () => {
   const { t } = useTranslation();
 
+  const companyLinks = [
+    { key: 'about', href: '#about' },
+    { key: 'services', href: '#services' },
+    { key: 'projects', href: '#projects' },
+    { key: 'team', href: '#team' },
+  ];
+
+  const resourceLinks = [
+    { key: 'faq', href: '#faq' },
+    { key: 'contact', href: '#contact' },
+  ];
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const scrollToSection = (href: string) => {
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -19,7 +35,7 @@ const Footer: React.FC = () => {
 
       {/* Background glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] pointer-events-none opacity-20"
-        style={{ background: 'radial-gradient(ellipse at center, rgba(56,139,255,0.2) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse at center, var(--footer-glow) 0%, transparent 70%)' }}
       />
 
       <div className="container-main relative z-10">
@@ -33,39 +49,45 @@ const Footer: React.FC = () => {
             >
               FAISAL <span className="text-primary">LABS</span>
             </motion.h3>
-            <p className="text-primary/100 max-w-sm mb-6">
+            <p className="text-primary max-w-sm mb-6">
               {t('footer.tagline')}
             </p>
             <div className="flex gap-3">
               <motion.a
                 href="https://github.com/SikiMiki"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.15, y: -2 }}
                 whileTap={{ scale: 0.9 }}
                 className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center
                            hover:bg-primary/30 transition-colors duration-300"
                 aria-label="GitHub"
               >
-                <FiGithub className="w-5 h-5 text-text" />
+                <FiGithub className="w-5 h-5 text-foreground" />
               </motion.a>
               <motion.a
-                href=""
+                href="https://www.linkedin.com/in/ali-abboud-228578409/"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.15, y: -2 }}
                 whileTap={{ scale: 0.9 }}
                 className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center
                            hover:bg-primary/30 transition-colors duration-300"
                 aria-label="LinkedIn"
               >
-                <FiLinkedin className="w-5 h-5 text-text" />
+                <FiLinkedin className="w-5 h-5 text-foreground" />
               </motion.a>
               <motion.a
                 href="https://x.com/alicoo_abboud"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.15, y: -2 }}
                 whileTap={{ scale: 0.9 }}
                 className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center
                            hover:bg-primary/30 transition-colors duration-300"
                 aria-label="Twitter"
               >
-                <FiTwitter className="w-5 h-5 text-text" />
+                <FiTwitter className="w-5 h-5 text-foreground" />
               </motion.a>
             </div>
           </div>
@@ -73,16 +95,16 @@ const Footer: React.FC = () => {
           {/* Links */}
           <div>
             <h4 className="text-sm font-medium text-primary uppercase tracking-wider mb-4">
-              Company
+              {t('footer.headings.company')}
             </h4>
             <ul className="space-y-3">
-              {['About', 'Services', 'Projects', 'Team'].map((item) => (
-                <li key={item}>
+              {companyLinks.map((link) => (
+                <li key={link.key}>
                   <button
-                    onClick={() => document.getElementById(item.toLowerCase())?.scrollIntoView({ behavior: 'smooth' })}
-                    className="text-text hover:text-primary transition-colors duration-300 text-sm"
+                    onClick={() => scrollToSection(link.href)}
+                    className="text-foreground hover:text-primary transition-colors duration-300 text-sm"
                   >
-                    {item}
+                    {t(`footer.links.${link.key}`)}
                   </button>
                 </li>
               ))}
@@ -92,16 +114,16 @@ const Footer: React.FC = () => {
           {/* More Links */}
           <div>
             <h4 className="text-sm font-medium text-primary uppercase tracking-wider mb-4">
-              Resources
+              {t('footer.headings.resources')}
             </h4>
             <ul className="space-y-3">
-              {['FAQ', 'Contact', 'Research', 'Careers'].map((item) => (
-                <li key={item}>
+              {resourceLinks.map((link) => (
+                <li key={link.key}>
                   <button
-                    onClick={() => document.getElementById(item.toLowerCase())?.scrollIntoView({ behavior: 'smooth' })}
-                    className="text-text hover:text-primary transition-colors duration-300 text-sm"
+                    onClick={() => scrollToSection(link.href)}
+                    className="text-foreground hover:text-primary transition-colors duration-300 text-sm"
                   >
-                    {item}
+                    {t(`footer.links.${link.key}`)}
                   </button>
                 </li>
               ))}
@@ -113,27 +135,20 @@ const Footer: React.FC = () => {
         <div className="h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent mb-8" />
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-text/60">
+          <p className="text-sm text-foreground/60">
             {t('footer.rights')}
           </p>
 
           <div className="flex items-center gap-6">
-            <button className="text-sm text-text/60 hover:text-primary transition-colors duration-300">
-              {t('footer.links.privacy')}
-            </button>
-            <button className="text-sm text-text/60 hover:text-primary transition-colors duration-300">
-              {t('footer.links.terms')}
-            </button>
-
             <motion.button
               onClick={scrollToTop}
               whileHover={{ scale: 1.1, y: -2 }}
               whileTap={{ scale: 0.9 }}
               className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center
-                         hover:bg-primary/30 transition-colors duration-300 ml-4"
+                         hover:bg-primary/30 transition-colors duration-300 ms-4"
               aria-label={t('scrollToTop')}
             >
-              <FiArrowUp className="w-5 h-5 text-[#A9D2FF]" />
+              <FiArrowUp className="w-5 h-5 text-primary" />
             </motion.button>
           </div>
         </div>

@@ -56,7 +56,7 @@ const Statistics: React.FC = () => {
   const stats = [
     { value: 47, suffix: '+', label: t('statistics.projects') },
     { value: 99.9, suffix: '%', label: t('statistics.uptime') },
-    { value: 15, suffix: ' min', label: t('statistics.response') },
+    { value: 15, suffix: t('statistics.minutesUnit'), label: t('statistics.response') },
     { value: 23, suffix: '', label: t('statistics.countries') },
   ];
 
@@ -118,7 +118,7 @@ const Statistics: React.FC = () => {
                   </>
                 )}
               </div>
-              <p className="text-sm text-text uppercase tracking-wider">{stat.label}</p>
+              <p className="text-sm text-foreground uppercase tracking-wider">{stat.label}</p>
             </motion.div>
           ))}
         </div>

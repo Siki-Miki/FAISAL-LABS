@@ -10,27 +10,24 @@ const Testimonials: React.FC = () => {
 
   const testimonials = [
     {
-      name: 'Sarah Chen',
-      role: 'CTO',
-      company: 'Nexus Finance',
-      content:
-        'Faisal Labs transformed our security posture. Their AI-driven threat detection reduced our incident response time by 90%. The team\'s expertise in both cybersecurity and machine learning is truly exceptional.',
+      name: t('testimonials.items.sarah.name'),
+      role: t('testimonials.items.sarah.role'),
+      company: t('testimonials.items.sarah.company'),
+      content: t('testimonials.items.sarah.content'),
       rating: 5,
     },
     {
-      name: 'Marcus Weber',
-      role: 'Head of Engineering',
-      company: 'CloudFirst Systems',
-      content:
-        'Working with Faisal Labs on our cloud migration was seamless. They delivered a zero-trust architecture that exceeded our compliance requirements while maintaining peak performance.',
+      name: t('testimonials.items.marcus.name'),
+      role: t('testimonials.items.marcus.role'),
+      company: t('testimonials.items.marcus.company'),
+      content: t('testimonials.items.marcus.content'),
       rating: 5,
     },
     {
-      name: 'Aisha Patel',
-      role: 'CISO',
-      company: 'MediCore Health',
-      content:
-        'In healthcare, security is non-negotiable. Faisal Labs built us a HIPAA-compliant infrastructure with quantum-safe encryption. Their research-first approach gives us confidence in every decision.',
+      name: t('testimonials.items.aisha.name'),
+      role: t('testimonials.items.aisha.role'),
+      company: t('testimonials.items.aisha.company'),
+      content: t('testimonials.items.aisha.content'),
       rating: 5,
     },
   ];
@@ -88,7 +85,7 @@ const Testimonials: React.FC = () => {
               </div>
 
               {/* Quote */}
-              <p className="text-text text-sm leading-relaxed mb-6">
+              <p className="text-foreground text-sm leading-relaxed mb-6">
                 &ldquo;{testimonial.content}&rdquo;
               </p>
 

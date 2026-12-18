@@ -83,7 +83,19 @@
   "technologies": {
     "label": "技術スタック",
     "title": "私たちが駆使するテクノロジー",
-    "subtitle": "現代の課題を解決する最新ツール"
+    "subtitle": "現代の課題を解決する最新ツール",
+    "categories": {
+      "frontend": "フロントエンド",
+      "language": "プログラミング言語",
+      "aiml": "AI / 機械学習",
+      "backend": "バックエンド",
+      "cloud": "クラウド",
+      "devops": "DevOps",
+      "systems": "システム",
+      "database": "データベース",
+      "api": "API",
+      "graphics": "グラフィックス"
+    }
   },
   "statistics": {
     "label": "数字で見る実績",
@@ -91,13 +103,13 @@
     "projects": "納品済みプロジェクト",
     "uptime": "稼働率保証 (Uptime)",
     "response": "インシデント対応時間",
-    "countries": "サービス提供国"
+    "countries": "サービス提供国",
+    "minutesUnit": "分"
   },
   "projects": {
     "label": "主な実績",
     "title": "厳選されたプロジェクト",
     "subtitle": "現実の課題に対する真のソリューション",
-    "viewProject": "プロジェクトを見る",
     "items": {
       "shield": {
         "title": "Shield AIプラットフォーム",
@@ -126,7 +138,27 @@
   "testimonials": {
     "label": "お客様の声",
     "title": "クライアントの成功事例",
-    "subtitle": "先進的な組織から得られる信頼"
+    "subtitle": "先進的な組織から得られる信頼",
+    "items": {
+      "sarah": {
+        "name": "サラ・チェン",
+        "role": "CTO（最高技術責任者）",
+        "company": "ネクサス・ファイナンス",
+        "content": "Faisal Labsは私たちのセキュリティ体制を一変させました。AI搭載の脅威検知により、インシデント対応時間が90%短縮されました。サイバーセキュリティと機械学習の両方におけるチームの専門性はまさに卓越しています。"
+      },
+      "marcus": {
+        "name": "マーカス・ウェーバー",
+        "role": "エンジニアリング責任者",
+        "company": "クラウドファースト・システムズ",
+        "content": "Faisal Labsとのクラウド移行は非常にスムーズでした。コンプライアンス要件を上回りつつ最高水準のパフォーマンスを維持する、ゼロトラストアーキテクチャを提供してくれました。"
+      },
+      "aisha": {
+        "name": "アイシャ・パテル",
+        "role": "CISO（最高情報セキュリティ責任者）",
+        "company": "メディコア・ヘルス",
+        "content": "ヘルスケア分野ではセキュリティは妥協できません。Faisal Labsは耐量子暗号を備えたHIPAA準拠のインフラを構築してくれました。研究第一のアプローチにより、あらゆる判断に確信が持てます。"
+      }
+    }
   },
   "faq": {
     "label": "よくあるご質問",
@@ -164,10 +196,19 @@
       "subject": "件名",
       "message": "メッセージ",
       "submit": "送信する",
-      "success": "メッセージが正常に送信されました！追ってご連絡いたします。"
+      "guidance": "メールアプリが起動し、送信内容が入力された状態になります。お手数ですが、メールアプリから送信して手続きを完了してください。",
+      "retry": "もう一度試す",
+      "placeholders": {
+        "name": "お名前",
+        "email": "you@example.com",
+        "subject": "ご相談内容",
+        "message": "プロジェクトについて教えてください..."
+      }
     },
     "info": {
       "title": "連絡先情報",
+      "emailLabel": "メールアドレス",
+      "locationLabel": "所在地",
       "email": "hello@faisallabs.tech",
       "location": "グローバル · フルリモート"
     }
@@ -175,11 +216,25 @@
   "footer": {
     "company": "Faisal Labs",
     "tagline": "明日を創る技術。",
-    "rights": "© 2026 Faisal Labs. All rights reserved.",
+    "rights": "© 2026 Faisal Labs. 無断転載を禁じます。",
+    "headings": {
+      "company": "会社情報",
+      "resources": "リソース"
+    },
     "links": {
-      "privacy": "プライバシーポリシー",
-      "terms": "利用規約"
+      "about": "会社概要",
+      "services": "サービス",
+      "projects": "プロジェクト",
+      "team": "チーム",
+      "faq": "よくあるご質問",
+      "contact": "お問い合わせ"
     }
+  },
+  "aria": {
+    "switchToLight": "ライトモードに切り替える",
+    "switchToDark": "ダークモードに切り替える",
+    "changeLanguage": "言語を変更する",
+    "toggleMenu": "メニューを切り替える"
   },
   "loading": "読み込み中...",
   "scrollToTop": "トップへ戻る",

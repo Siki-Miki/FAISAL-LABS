@@ -1,6 +1,6 @@
 export type Theme = 'dark' | 'light';
 
-export type Language = 'en' | 'ar' | 'ru';
+export type Language = 'en' | 'ar' | 'ru' | 'ja';
 
 export interface NavItem {
   key: string;
@@ -23,7 +23,6 @@ export interface StatItem {
 export interface ProjectItem {
   title: string;
   description: string;
-  image: string;
   tags: string[];
 }
 

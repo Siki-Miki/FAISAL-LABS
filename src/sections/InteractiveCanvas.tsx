@@ -71,7 +71,10 @@ const InteractiveCanvas: React.FC = () => {
 
       const computedStyle = getComputedStyle(canvas);
       const rawColor = computedStyle.getPropertyValue('--color-text').trim() || '#ffffff';
-      const lineColor = '147, 197, 253'; 
+      const particleColor =
+        computedStyle.getPropertyValue('--color-canvas-particle').trim() || rawColor;
+      const lineColor =
+        computedStyle.getPropertyValue('--color-canvas-line').trim() || '147, 197, 253';
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -83,7 +86,7 @@ const InteractiveCanvas: React.FC = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = rawColor;
+        ctx.fillStyle = particleColor;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {

@@ -5,7 +5,7 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import enTranslation from './locales/en/translation.json';
 import arTranslation from './locales/ar/translation.json';
 import ruTranslation from './locales/ru/translation.json';
-import jpTranslation from './locales/jp/translation.json';
+import jaTranslation from './locales/ja/translation.json';
 
 
 const resources = {
@@ -18,8 +18,8 @@ const resources = {
   ru: {
     translation: ruTranslation,
   },
-  jp: {
-    translation: jpTranslation,
+  ja: {
+    translation: jaTranslation,
   },
 };
 
@@ -29,7 +29,7 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
-    supportedLngs: ['en', 'ar', 'ru', 'jp'],
+    supportedLngs: ['en', 'ar', 'ru', 'ja'],
     debug: false,
     interpolation: {
       escapeValue: false,
@@ -37,6 +37,8 @@ i18n
     detection: {
       order: ['localStorage', 'navigator'],
       caches: ['localStorage'],
+      convertDetectedLanguage: (lng: string) =>
+        lng.toLowerCase().startsWith('jp') ? 'ja' : lng,
     },
   });
 

@@ -67,67 +67,73 @@ const Team: React.FC = () => {
               className="glass-card rounded-2xl overflow-hidden max-w-md w-full group"
             >
               {/* Avatar Area */}
-              <div className="relative h-64 bg-gradient-to-br from-[#16355A] to-[#0B141D] flex items-center justify-center overflow-hidden">
+              <div className="relative h-64 surface-gradient flex items-center justify-center overflow-hidden">
                 <div
                   className="absolute inset-0"
                   style={{
-                    background: 'radial-gradient(circle at 50% 50%, rgba(56,139,255,0.15) 0%, transparent 60%)',
+                    background: 'radial-gradient(circle at 50% 50%, var(--surface-glow) 0%, transparent 60%)',
                   }}
                 />
                 {/* Abstract avatar representation */}
                 <div className="relative">
-                  <div className="w-28 h-28 rounded-full border-2 border-[#388BFF]/40 flex items-center justify-center
-                                  bg-gradient-to-br from-[#388BFF]/20 to-transparent">
-                    <span className="text-4xl font-bold text-[#388BFF]">F</span>
+                  <div className="w-28 h-28 rounded-full border-2 border-primary/40 flex items-center justify-center
+                                  bg-gradient-to-br from-primary/20 to-transparent">
+                    <span className="text-4xl font-bold text-primary">F</span>
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#388BFF] flex items-center justify-center">
+                  <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-primary flex items-center justify-center">
                     <div className="w-3 h-3 rounded-full bg-green-400 animate-pulse" />
                   </div>
                 </div>
 
                 {/* Decorative elements */}
-                <div className="absolute top-4 left-4 w-2 h-2 rounded-full bg-[#388BFF]/40" />
-                <div className="absolute top-8 right-8 w-3 h-3 rounded-full bg-[#A9D2FF]/20" />
-                <div className="absolute bottom-6 left-8 w-2 h-2 rounded-full bg-[#388BFF]/30" />
+                <div className="absolute top-4 left-4 w-2 h-2 rounded-full bg-primary/40" />
+                <div className="absolute top-8 right-8 w-3 h-3 rounded-full bg-primary/20" />
+                <div className="absolute bottom-6 left-8 w-2 h-2 rounded-full bg-primary/30" />
               </div>
 
               {/* Content */}
               <div className="p-6 md:p-8 text-center">
                 <h3 className="text-2xl font-bold text-foreground mb-1">{member.name}</h3>
                 <p className="text-primary text-sm font-medium mb-4">{member.role}</p>
-                <p className="text-sm text-text leading-relaxed mb-6">{member.bio}</p>
+                <p className="text-sm text-foreground leading-relaxed mb-6">{member.bio}</p>
 
                 {/* Social Links */}
                 <div className="flex justify-center gap-4">
                   <motion.a
                     href={member.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ scale: 1.2, y: -2 }}
                     whileTap={{ scale: 0.9 }}
-                    className="w-10 h-10 rounded-full bg-[#388BFF]/10 flex items-center justify-center
-                               hover:bg-[#388BFF]/30 transition-colors duration-300"
+                    className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center
+                               hover:bg-primary/30 transition-colors duration-300"
                     aria-label="GitHub"
                   >
-                    <FiGithub className="w-5 h-5 text-text" />
+                    <FiGithub className="w-5 h-5 text-foreground" />
                   </motion.a>
                   <motion.a
                     href={member.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ scale: 1.2, y: -2 }}
                     whileTap={{ scale: 0.9 }}
-                    className="w-10 h-10 rounded-full bg-[#388BFF]/10 flex items-center justify-center
-                               hover:bg-[#388BFF]/30 transition-colors duration-300"
+                    className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center
+                               hover:bg-primary/30 transition-colors duration-300"
                     aria-label="LinkedIn"
                   >
-                    <FiLinkedin className="w-5 h-5 text-text" />
+                    <FiLinkedin className="w-5 h-5 text-foreground" />
                   </motion.a>
                   <motion.a
                     href={member.socials.twitter}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ scale: 1.2, y: -2 }}
                     whileTap={{ scale: 0.9 }}
-                    className="w-10 h-10 rounded-full bg-[#388BFF]/10 flex items-center justify-center
-                               hover:bg-[#388BFF]/30 transition-colors duration-300"
+                    className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center
+                               hover:bg-primary/30 transition-colors duration-300"
                     aria-label="Twitter"
                   >
-                    <FiTwitter className="w-5 h-5 text-text" />
+                    <FiTwitter className="w-5 h-5 text-foreground" />
                   </motion.a>
                 </div>
               </div>

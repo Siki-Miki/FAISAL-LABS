@@ -17,6 +17,22 @@
   <title>FAISAL LABS</title>
   <link rel="icon" type="image/webp" href="./logo.webp" />
 
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('faisal-labs-theme');
+        var theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.classList.add(theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link

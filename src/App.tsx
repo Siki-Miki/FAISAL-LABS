@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next'; // 1. هذا الاستيراد هو ما كان ينقصك
+import React, { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import Navigation from '@/components/Navigation';
-import LoadingScreen from '@/components/LoadingScreen';
 import ScrollProgress from '@/components/ScrollProgress';
 import ScrollToTop from '@/components/ScrollToTop';
 import Hero from '@/sections/Hero';
@@ -18,36 +17,27 @@ import FAQ from '@/sections/FAQ';
 import Contact from '@/sections/Contact';
 import Footer from '@/sections/Footer';
 
+const fontClassByLanguage: Record<string, string> = {
+  ar: 'font-cairo',
+  ru: 'font-roboto',
+  ja: 'font-noto-sans-jp',
+  en: 'font-inter',
+};
+
 const App: React.FC = () => {
-  const { i18n } = useTranslation(); // 2. هذا السطر يعطيك الوصول للغة الحالية
-  const [loading, setLoading] = useState(true);
+  const { i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage ?? 'en';
 
-  // تحديث اتجاه الموقع واللغة تلقائياً
   useEffect(() => {
-    document.documentElement.dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.lang = i18n.language;
-  }, [i18n.language]);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = i18n.dir(lang);
+  }, [i18n, lang]);
 
-  // تحديد الخط بناءً على اللغة
-  const fontClass = i18n.language === 'ar' ? 'font-cairo' : 
-                    i18n.language === 'ru' ? 'font-roboto':
-                    i18n.language === 'jp' ? 'font-noto-sans-jp' : 'font-inter';
-  useEffect(() => {
-    if (loading) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [loading]);
+  const fontClass = fontClassByLanguage[lang] ?? 'font-inter';
 
   return (
     <ThemeProvider>
-      {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
-
-      <div className={`transition-opacity duration-700 ${loading ? 'opacity-0' : 'opacity-100'} ${fontClass}`}>
+      <div className={fontClass}>
         <ScrollProgress />
         <Navigation />
 

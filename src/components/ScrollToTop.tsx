@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { FiArrowUp } from 'react-icons/fi';
 
 const ScrollToTop: React.FC = () => {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -27,10 +29,10 @@ const ScrollToTop: React.FC = () => {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full flex items-center justify-center
-                     bg-[#388BFF] text-white shadow-lg shadow-blue-500/30
-                     hover:bg-[#2563EB] transition-colors duration-300"
-          aria-label="Scroll to top"
+          className="fixed bottom-8 end-8 z-50 w-12 h-12 rounded-full flex items-center justify-center
+                     bg-primary text-primary-foreground shadow-lg shadow-primary/30
+                     hover:bg-primary/90 transition-colors duration-300"
+          aria-label={t('scrollToTop')}
         >
           <FiArrowUp className="w-5 h-5" />
         </motion.button>
