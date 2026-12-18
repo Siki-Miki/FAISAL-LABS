@@ -8,16 +8,52 @@ interface Particle {
   radius: number;
 }
 
-const MAX_DPR = 2;
-const MAX_PARTICLES = 90;
-const MIN_PARTICLES = 24;
-const AREA_PER_PARTICLE = 12000;
+interface ParticleProfile {
+  name: 'full' | 'light';
+  minParticles: number;
+  maxParticles: number;
+  areaPerParticle: number;
+  maxDpr: number;
+}
+
+type NavigatorWithDeviceMemory = Navigator & { deviceMemory?: number };
+
+const PARTICLE_PROFILES: Record<ParticleProfile['name'], ParticleProfile> = {
+  full: {
+    name: 'full',
+    minParticles: 24,
+    maxParticles: 90,
+    areaPerParticle: 12000,
+    maxDpr: 2,
+  },
+  light: {
+    name: 'light',
+    minParticles: 14,
+    maxParticles: 42,
+    areaPerParticle: 22000,
+    maxDpr: 1.5,
+  },
+};
+
 const LINK_DISTANCE = 120;
 const LINK_DISTANCE_SQ = LINK_DISTANCE * LINK_DISTANCE;
 const MOUSE_RADIUS = 250;
 const MOUSE_RADIUS_SQ = MOUSE_RADIUS * MOUSE_RADIUS;
 const FRAME_INTERVAL = 1000 / 30;
 const ALPHA_LEVELS = 8;
+
+const detectParticleProfile = (): ParticleProfile => {
+  const cores = navigator.hardwareConcurrency;
+  const memory = (navigator as NavigatorWithDeviceMemory).deviceMemory;
+  const constrainedHardware =
+    (typeof cores === 'number' && cores > 0 && cores <= 4) ||
+    (typeof memory === 'number' && memory > 0 && memory <= 2);
+  const compactViewport = window.innerWidth < 768 || window.innerHeight < 600;
+
+  return constrainedHardware || compactViewport
+    ? PARTICLE_PROFILES.light
+    : PARTICLE_PROFILES.full;
+};
 
 const InteractiveCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -31,16 +67,21 @@ const InteractiveCanvas: React.FC = () => {
 
     let rafId = 0;
     let resizeRafId = 0;
+    let rectRafId = 0;
     let lastFrameTime = 0;
     let running = false;
-    let isVisible = true;
+    const supportsIntersectionObserver = typeof IntersectionObserver !== 'undefined';
+    let isVisible = !supportsIntersectionObserver;
+    let interactionListenersAttached = false;
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let profile = PARTICLE_PROFILES.full;
     let particles: Particle[] = [];
     let particleColor = '#ffffff';
     let lineColor = '147, 197, 253';
     const mouse = { x: null as number | null, y: null as number | null };
+    const rect = { left: 0, top: 0, width: 0, height: 0 };
     const lineBuckets: number[][] = Array.from({ length: ALPHA_LEVELS }, () => []);
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,9 +94,20 @@ const InteractiveCanvas: React.FC = () => {
       lineColor = style.getPropertyValue('--color-canvas-line').trim() || '147, 197, 253';
     };
 
+    const updateRect = () => {
+      const bounds = canvas.getBoundingClientRect();
+      rect.left = bounds.left;
+      rect.top = bounds.top;
+      rect.width = bounds.width;
+      rect.height = bounds.height;
+    };
+
     const initParticles = () => {
-      const targetCount = Math.floor((width * height) / AREA_PER_PARTICLE);
-      const particleCount = Math.min(Math.max(targetCount, MIN_PARTICLES), MAX_PARTICLES);
+      const targetCount = Math.floor((width * height) / profile.areaPerParticle);
+      const particleCount = Math.min(
+        Math.max(targetCount, profile.minParticles),
+        profile.maxParticles
+      );
       particles = [];
       for (let i = 0; i < particleCount; i++) {
         particles.push({
@@ -167,10 +219,19 @@ const InteractiveCanvas: React.FC = () => {
     const resize = () => {
       const nextWidth = Math.max(1, Math.round(canvas.clientWidth));
       const nextHeight = Math.max(1, Math.round(canvas.clientHeight));
-      const nextDpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      const nextProfile = detectParticleProfile();
+      const nextDpr = Math.min(window.devicePixelRatio || 1, nextProfile.maxDpr);
 
-      if (nextWidth === width && nextHeight === height && nextDpr === dpr) return;
+      if (
+        nextWidth === width &&
+        nextHeight === height &&
+        nextDpr === dpr &&
+        nextProfile.name === profile.name
+      ) {
+        return;
+      }
 
+      profile = nextProfile;
       width = nextWidth;
       height = nextHeight;
       dpr = nextDpr;
@@ -180,13 +241,26 @@ const InteractiveCanvas: React.FC = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       initParticles();
-      if (!running) draw(0);
+      if (!running && isVisible && !document.hidden) draw(0);
     };
 
-    const scheduleResize = () => {
+    const scheduleRectUpdate = () => {
+      if (rectRafId !== 0) return;
+      rectRafId = requestAnimationFrame(() => {
+        rectRafId = 0;
+        updateRect();
+      });
+    };
+
+    const scheduleLayout = () => {
       if (resizeRafId !== 0) return;
       resizeRafId = requestAnimationFrame(() => {
         resizeRafId = 0;
+        if (rectRafId !== 0) {
+          cancelAnimationFrame(rectRafId);
+          rectRafId = 0;
+        }
+        updateRect();
         resize();
       });
     };
@@ -225,21 +299,17 @@ const InteractiveCanvas: React.FC = () => {
       rafId = 0;
     };
 
-    const syncAnimation = () => {
-      if (shouldAnimate()) {
-        start();
-        return;
-      }
-      stop();
-      if (isVisible && !document.hidden) draw(0);
-    };
-
     const handleMouseMove = (e: MouseEvent) => {
-      if (isReducedMotion) return;
-      const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      if (rect.width > 0 && rect.height > 0 && x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+      if (
+        rect.width > 0 &&
+        rect.height > 0 &&
+        x >= 0 &&
+        x <= rect.width &&
+        y >= 0 &&
+        y <= rect.height
+      ) {
         mouse.x = x;
         mouse.y = y;
       } else {
@@ -248,63 +318,95 @@ const InteractiveCanvas: React.FC = () => {
       }
     };
 
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        stop();
-      } else {
-        syncAnimation();
+    const attachInteractionListeners = () => {
+      if (interactionListenersAttached) return;
+      interactionListenersAttached = true;
+      updateRect();
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+      window.addEventListener('scroll', scheduleRectUpdate, { passive: true });
+    };
+
+    const detachInteractionListeners = () => {
+      if (!interactionListenersAttached) return;
+      interactionListenersAttached = false;
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', scheduleRectUpdate);
+      if (rectRafId !== 0) {
+        cancelAnimationFrame(rectRafId);
+        rectRafId = 0;
       }
+      mouse.x = null;
+      mouse.y = null;
+    };
+
+    const syncAnimation = () => {
+      if (shouldAnimate()) {
+        attachInteractionListeners();
+        start();
+        return;
+      }
+
+      detachInteractionListeners();
+      stop();
+      if (isVisible && !document.hidden) draw(0);
+    };
+
+    const handleVisibilityChange = () => {
+      syncAnimation();
     };
 
     const handleReducedMotionChange = (event: MediaQueryListEvent) => {
       isReducedMotion = event.matches;
-      if (isReducedMotion) {
-        mouse.x = null;
-        mouse.y = null;
-      }
       syncAnimation();
     };
 
-    const resizeObserver = new ResizeObserver(scheduleResize);
+    const resizeObserver = new ResizeObserver(scheduleLayout);
     resizeObserver.observe(canvas);
 
     const themeObserver = new MutationObserver(() => {
       readColors();
-      if (!running) draw(0);
+      if (!running && isVisible && !document.hidden) draw(0);
     });
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['class', 'style'],
     });
 
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[entries.length - 1];
-        if (!entry) return;
-        isVisible = entry.isIntersecting;
-        syncAnimation();
-      },
-      { rootMargin: '100px' }
-    );
-    intersectionObserver.observe(canvas);
+    const intersectionObserver = supportsIntersectionObserver
+      ? new IntersectionObserver(
+          (entries) => {
+            const entry = entries[entries.length - 1];
+            if (!entry) return;
+            const nextVisible = entry.isIntersecting;
+            if (nextVisible === isVisible) return;
+            isVisible = nextVisible;
+            syncAnimation();
+          },
+          { rootMargin: '100px' }
+        )
+      : null;
+    intersectionObserver?.observe(canvas);
 
-    window.addEventListener('resize', scheduleResize, { passive: true });
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('resize', scheduleLayout, { passive: true });
     document.addEventListener('visibilitychange', handleVisibilityChange);
     motionQuery.addEventListener('change', handleReducedMotionChange);
 
     readColors();
+    updateRect();
     resize();
     syncAnimation();
 
     return () => {
       stop();
+      detachInteractionListeners();
       cancelAnimationFrame(resizeRafId);
+      if (rectRafId !== 0) {
+        cancelAnimationFrame(rectRafId);
+      }
       resizeObserver.disconnect();
-      intersectionObserver.disconnect();
+      intersectionObserver?.disconnect();
       themeObserver.disconnect();
-      window.removeEventListener('resize', scheduleResize);
-      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('resize', scheduleLayout);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       motionQuery.removeEventListener('change', handleReducedMotionChange);
     };
