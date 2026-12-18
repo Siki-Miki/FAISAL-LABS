@@ -8,6 +8,7 @@ interface AnimatedCounterProps {
   suffix?: string;
   duration?: number;
   isInView: boolean;
+  precision?: number;
 }
 
 const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
@@ -15,8 +16,10 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   suffix = '',
   duration = 2,
   isInView,
+  precision = 0,
 }) => {
   const [count, setCount] = useState(0);
+  const decimals = Math.max(0, Math.floor(precision));
 
   useEffect(() => {
     if (!isInView) return;
@@ -32,11 +35,12 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 
     const animate = (timestamp: number) => {
       if (startTime === null) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
+      const progress =
+        duration <= 0 ? 1 : Math.min((timestamp - startTime) / (duration * 1000), 1);
 
       // Easing function (ease out cubic)
       const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(eased * end));
+      setCount(progress >= 1 ? end : eased * end);
 
       if (progress < 1) {
         animationFrame = requestAnimationFrame(animate);
@@ -48,8 +52,8 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   }, [isInView, end, duration]);
 
   return (
-    <span>
-      {count}
+    <span className="tabular-nums">
+      {count.toFixed(decimals)}
       {suffix}
     </span>
   );
@@ -61,10 +65,15 @@ const Statistics: React.FC = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   const stats = [
-    { value: 47, suffix: '+', label: t('statistics.projects') },
-    { value: 99.9, suffix: '%', label: t('statistics.uptime') },
-    { value: 15, suffix: t('statistics.minutesUnit'), label: t('statistics.response') },
-    { value: 23, suffix: '', label: t('statistics.countries') },
+    { value: 47, suffix: '+', precision: 0, label: t('statistics.projects') },
+    { value: 99.9, suffix: '%', precision: 1, label: t('statistics.uptime') },
+    {
+      value: 15,
+      suffix: t('statistics.minutesUnit'),
+      precision: 0,
+      label: t('statistics.response'),
+    },
+    { value: 23, suffix: '', precision: 0, label: t('statistics.countries') },
   ];
 
   return (
@@ -112,17 +121,13 @@ const Statistics: React.FC = () => {
               className="text-center glass-card rounded-2xl p-8 md:p-10 group"
             >
               <div className="text-4xl md:text-5xl lg:text-6xl font-bold text-gradient-blue mb-3">
-                {stat.value === 99.9 ? (
-                  <>
-                    <AnimatedCounter end={99} isInView={isInView} duration={2} />
-                    .9{stat.suffix}
-                  </>
-                ) : (
-                  <>
-                    <AnimatedCounter end={stat.value} isInView={isInView} duration={2} />
-                    {stat.suffix}
-                  </>
-                )}
+                <AnimatedCounter
+                  end={stat.value}
+                  suffix={stat.suffix}
+                  precision={stat.precision}
+                  isInView={isInView}
+                  duration={2}
+                />
               </div>
               <p className="text-sm text-foreground uppercase tracking-wider">{stat.label}</p>
             </m.div>
@@ -133,4 +138,5 @@ const Statistics: React.FC = () => {
   );
 };
 
+export { AnimatedCounter };
 export default Statistics;
