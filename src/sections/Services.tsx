@@ -119,7 +119,7 @@ const Services: React.FC = () => {
                     className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6
                                 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300"
                   >
-                    <service.icon className="w-7 h-7 text-primary" />
+                    <service.icon className="w-7 h-7 text-primary" aria-hidden="true" />
                   </div>
 
                   <h3 className="text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors duration-300">

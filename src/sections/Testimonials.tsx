@@ -77,9 +77,19 @@ const Testimonials: React.FC = () => {
               className="glass-card rounded-2xl p-6 md:p-8 group"
             >
               {/* Rating */}
-              <div className="flex gap-1 mb-5">
+              <div
+                className="flex gap-1 mb-5"
+                role="img"
+                aria-label={t('testimonials.ratingLabel', {
+                  rating: testimonial.rating,
+                })}
+              >
                 {Array.from({ length: testimonial.rating }).map((_, i) => (
-                  <FiStar key={i} className="w-4 h-4 text-primary fill-primary" />
+                  <FiStar
+                    key={i}
+                    className="w-4 h-4 text-primary fill-primary"
+                    aria-hidden="true"
+                  />
                 ))}
               </div>
 

@@ -64,7 +64,7 @@ const Footer: React.FC = () => {
                            hover:bg-primary/30 transition-colors duration-300"
                 aria-label="GitHub"
               >
-                <FiGithub className="w-5 h-5 text-foreground" />
+                <FiGithub className="w-5 h-5 text-foreground" aria-hidden="true" />
               </m.a>
               <m.a
                 href="https://www.linkedin.com/in/ali-abboud-228578409/"
@@ -76,7 +76,7 @@ const Footer: React.FC = () => {
                            hover:bg-primary/30 transition-colors duration-300"
                 aria-label="LinkedIn"
               >
-                <FiLinkedin className="w-5 h-5 text-foreground" />
+                <FiLinkedin className="w-5 h-5 text-foreground" aria-hidden="true" />
               </m.a>
               <m.a
                 href="https://x.com/alicoo_abboud"
@@ -88,7 +88,7 @@ const Footer: React.FC = () => {
                            hover:bg-primary/30 transition-colors duration-300"
                 aria-label="Twitter"
               >
-                <FiTwitter className="w-5 h-5 text-foreground" />
+                <FiTwitter className="w-5 h-5 text-foreground" aria-hidden="true" />
               </m.a>
             </div>
           </div>
@@ -101,12 +101,16 @@ const Footer: React.FC = () => {
             <ul className="space-y-3">
               {companyLinks.map((link) => (
                 <li key={link.key}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(link.href);
+                    }}
                     className="text-foreground hover:text-primary transition-colors duration-300 text-sm"
                   >
                     {t(`footer.links.${link.key}`)}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -120,12 +124,16 @@ const Footer: React.FC = () => {
             <ul className="space-y-3">
               {resourceLinks.map((link) => (
                 <li key={link.key}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(link.href);
+                    }}
                     className="text-foreground hover:text-primary transition-colors duration-300 text-sm"
                   >
                     {t(`footer.links.${link.key}`)}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -142,6 +150,7 @@ const Footer: React.FC = () => {
 
           <div className="flex items-center gap-6">
             <m.button
+              type="button"
               onClick={scrollToTop}
               whileHover={{ scale: 1.1, y: -2 }}
               whileTap={{ scale: 0.9 }}
@@ -149,7 +158,7 @@ const Footer: React.FC = () => {
                          hover:bg-primary/30 transition-colors duration-300 ms-4"
               aria-label={t('scrollToTop')}
             >
-              <FiArrowUp className="w-5 h-5 text-primary" />
+              <FiArrowUp className="w-5 h-5 text-primary" aria-hidden="true" />
             </m.button>
           </div>
         </div>

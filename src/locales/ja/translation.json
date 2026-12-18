@@ -139,6 +139,7 @@
     "label": "お客様の声",
     "title": "クライアントの成功事例",
     "subtitle": "先進的な組織から得られる信頼",
+    "ratingLabel": "5つ星のうち{{rating}}",
     "items": {
       "sarah": {
         "name": "サラ・チェン",

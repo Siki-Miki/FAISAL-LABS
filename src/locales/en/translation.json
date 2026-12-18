@@ -139,6 +139,7 @@
     "label": "TESTIMONIALS",
     "title": "Client Stories",
     "subtitle": "Trusted by forward-thinking organizations",
+    "ratingLabel": "Rated {{rating}} out of 5 stars",
     "items": {
       "sarah": {
         "name": "Sarah Chen",

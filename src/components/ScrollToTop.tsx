@@ -24,6 +24,7 @@ const ScrollToTop: React.FC = () => {
     <AnimatePresence>
       {visible && (
         <m.button
+          type="button"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
@@ -35,7 +36,7 @@ const ScrollToTop: React.FC = () => {
                      hover:bg-primary/90 transition-colors duration-300"
           aria-label={t('scrollToTop')}
         >
-          <FiArrowUp className="w-5 h-5" />
+          <FiArrowUp className="w-5 h-5" aria-hidden="true" />
         </m.button>
       )}
     </AnimatePresence>

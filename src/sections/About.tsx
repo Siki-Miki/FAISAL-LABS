@@ -89,7 +89,7 @@ const About: React.FC = () => {
               className="glass-card rounded-xl p-6 md:p-8 group cursor-default"
             >
              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors duration-300">
-        <value.icon className="w-6 h-6 text-primary" />
+        <value.icon className="w-6 h-6 text-primary" aria-hidden="true" />
             </div>
       <h4 className="text-lg font-semibold text-foreground mb-2">{value.title}</h4>
       <p className="text-sm text-muted-foreground leading-relaxed">{value.description}</p>

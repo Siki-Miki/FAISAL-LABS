@@ -141,7 +141,7 @@ const Contact: React.FC = () => {
             <div className="space-y-6">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <FiMail className="w-5 h-5 text-primary" />
+                  <FiMail className="w-5 h-5 text-primary" aria-hidden="true" />
                 </div>
                 <div>
                   <p className="text-xs text-primary/60 uppercase tracking-wider mb-1">
@@ -158,7 +158,7 @@ const Contact: React.FC = () => {
 
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <FiMapPin className="w-5 h-5 text-primary" />
+                  <FiMapPin className="w-5 h-5 text-primary" aria-hidden="true" />
                 </div>
                 <div>
                   <p className="text-xs text-primary/60 uppercase tracking-wider mb-1">
@@ -256,48 +256,54 @@ const Contact: React.FC = () => {
                 />
               </div>
 
-              <div aria-live="polite" role="status">
+              <div
+                className={
+                  status === 'awaitingEmail'
+                    ? 'rounded-lg border border-primary/30 bg-primary/10 p-4 text-sm text-foreground space-y-3'
+                    : 'sr-only'
+                }
+              >
+                <div role="status" aria-live="polite" className="space-y-1">
+                  {status === 'awaitingEmail' && (
+                    <>
+                      <p>{t('contact.form.guidance')}</p>
+                      <p className="min-h-[1rem] text-xs text-primary">
+                        {copyFeedback === 'email' && t('contact.form.copiedEmail')}
+                        {copyFeedback === 'message' && t('contact.form.copiedMessage')}
+                        {copyFeedback === 'error' && t('contact.form.copyFailed')}
+                      </p>
+                    </>
+                  )}
+                </div>
                 {status === 'awaitingEmail' && (
-                  <div className="rounded-lg border border-primary/30 bg-primary/10 p-4 text-sm text-foreground space-y-3">
-                    <p>{t('contact.form.guidance')}</p>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={handleCopyEmail}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10
-                                   px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20
-                                   transition-colors duration-300"
-                      >
-                        <FiCopy className="w-3.5 h-3.5" aria-hidden="true" />
-                        {t('contact.form.copyEmail')}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleCopyMessage}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10
-                                   px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20
-                                   transition-colors duration-300"
-                      >
-                        <FiCopy className="w-3.5 h-3.5" aria-hidden="true" />
-                        {t('contact.form.copyMessage')}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleRetry}
-                        className="px-2 py-1.5 text-xs font-medium text-primary hover:underline"
-                      >
-                        {t('contact.form.retry')}
-                      </button>
-                    </div>
-                    <p
-                      aria-live="polite"
-                      role="status"
-                      className="min-h-[1rem] text-xs text-primary"
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10
+                                 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20
+                                 transition-colors duration-300"
                     >
-                      {copyFeedback === 'email' && t('contact.form.copiedEmail')}
-                      {copyFeedback === 'message' && t('contact.form.copiedMessage')}
-                      {copyFeedback === 'error' && t('contact.form.copyFailed')}
-                    </p>
+                      <FiCopy className="w-3.5 h-3.5" aria-hidden="true" />
+                      {t('contact.form.copyEmail')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyMessage}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10
+                                 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20
+                                 transition-colors duration-300"
+                    >
+                      <FiCopy className="w-3.5 h-3.5" aria-hidden="true" />
+                      {t('contact.form.copyMessage')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleRetry}
+                      className="px-2 py-1.5 text-xs font-medium text-primary hover:underline"
+                    >
+                      {t('contact.form.retry')}
+                    </button>
                   </div>
                 )}
               </div>
@@ -310,7 +316,7 @@ const Contact: React.FC = () => {
                 className="w-full btn-primary flex items-center justify-center gap-2
                            disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <FiSend className="w-4 h-4" />
+                <FiSend className="w-4 h-4" aria-hidden="true" />
                 {t('contact.form.submit')}
               </m.button>
             </form>

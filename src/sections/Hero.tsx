@@ -60,18 +60,30 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.8 }}
               className="flex flex-wrap gap-4"
             >
-              <button
-                onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: getScrollBehavior() })}
+              <m.a
+                href="#services"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document
+                    .getElementById('services')
+                    ?.scrollIntoView({ behavior: getScrollBehavior() });
+                }}
                 className="btn-primary"
               >
                 {t('hero.ctaPrimary')}
-              </button>
-              <button
-                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: getScrollBehavior() })}
+              </m.a>
+              <m.a
+                href="#about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document
+                    .getElementById('about')
+                    ?.scrollIntoView({ behavior: getScrollBehavior() });
+                }}
                 className="btn-ghost"
               >
                 {t('hero.ctaSecondary')}
-              </button>
+              </m.a>
             </m.div>
           </m.div>
         </div>

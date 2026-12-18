@@ -84,7 +84,7 @@ const WhyChooseUs: React.FC = () => {
                               flex items-center justify-center group-hover:from-primary/30 group-hover:to-primary/10
                               transition-all duration-300"
                 >
-                  <item.icon className="w-6 h-6 text-primary" />
+                  <item.icon className="w-6 h-6 text-primary" aria-hidden="true" />
                 </div>
 
                 <div>

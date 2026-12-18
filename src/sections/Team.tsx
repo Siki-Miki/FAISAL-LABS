@@ -108,7 +108,7 @@ const Team: React.FC = () => {
                                hover:bg-primary/30 transition-colors duration-300"
                     aria-label="GitHub"
                   >
-                    <FiGithub className="w-5 h-5 text-foreground" />
+                    <FiGithub className="w-5 h-5 text-foreground" aria-hidden="true" />
                   </m.a>
                   <m.a
                     href={member.socials.linkedin}
@@ -120,7 +120,7 @@ const Team: React.FC = () => {
                                hover:bg-primary/30 transition-colors duration-300"
                     aria-label="LinkedIn"
                   >
-                    <FiLinkedin className="w-5 h-5 text-foreground" />
+                    <FiLinkedin className="w-5 h-5 text-foreground" aria-hidden="true" />
                   </m.a>
                   <m.a
                     href={member.socials.twitter}
@@ -132,7 +132,7 @@ const Team: React.FC = () => {
                                hover:bg-primary/30 transition-colors duration-300"
                     aria-label="Twitter"
                   >
-                    <FiTwitter className="w-5 h-5 text-foreground" />
+                    <FiTwitter className="w-5 h-5 text-foreground" aria-hidden="true" />
                   </m.a>
                 </div>
               </div>
