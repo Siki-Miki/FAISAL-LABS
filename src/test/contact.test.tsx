@@ -24,11 +24,11 @@ describe('Contact section', () => {
 
   it('builds a mailto link, keeps the form actionable and allows resending', async () => {
     let clickedHref = '';
-    const clickSpy = vi
-      .spyOn(HTMLAnchorElement.prototype, 'click')
-      .mockImplementation(function (this: HTMLAnchorElement) {
-        clickedHref = this.href;
-      });
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement
+    ) {
+      clickedHref = this.href;
+    });
     const user = userEvent.setup();
     renderContact();
 

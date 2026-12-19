@@ -1,9 +1,10 @@
-import path from "path"
-import { createHash } from "node:crypto"
-import react from "@vitejs/plugin-react"
-import { defineConfig } from "vitest/config"
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vitest/config';
 
-const INLINE_SCRIPT_PATTERN = /<script>([\s\S]*?)<\/script>/
+const CHARSET_META_TAG = '<meta charset="UTF-8" />';
+const THEME_BOOTSTRAP_SCRIPT_PATTERN = /<script id="theme-bootstrap">([\s\S]*?)<\/script>/;
 
 const buildContentSecurityPolicy = (scriptHash: string) =>
   [
@@ -16,31 +17,41 @@ const buildContentSecurityPolicy = (scriptHash: string) =>
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-  ].join("; ")
+  ].join('; ');
 
 // GitHub Pages does not support custom HTTP headers, so the production build
 // injects a Content-Security-Policy meta tag with a hash for the inline theme
 // bootstrap script. Dev mode is left untouched for Vite HMR.
 const productionCspPlugin = () => ({
-  name: "faisal-labs-csp",
-  apply: "build" as const,
+  name: 'faisal-labs-csp',
+  apply: 'build' as const,
   transformIndexHtml: {
-    order: "post" as const,
+    order: 'post' as const,
     handler(html: string) {
-      const inlineScript = html.match(INLINE_SCRIPT_PATTERN)?.[1]
-      if (!inlineScript) return html
+      const match = html.match(THEME_BOOTSTRAP_SCRIPT_PATTERN);
+      if (!match) {
+        throw new Error(
+          'CSP plugin: missing <script id="theme-bootstrap">...</script> in index.html.'
+        );
+      }
 
-      const scriptHash = createHash("sha256").update(inlineScript).digest("base64")
-      const policy = buildContentSecurityPolicy(scriptHash)
-      const metaTag = `<meta http-equiv="Content-Security-Policy" content="${policy}" />`
+      const inlineScript = match[1];
+      if (!inlineScript.trim()) {
+        throw new Error('CSP plugin: <script id="theme-bootstrap"> is empty.');
+      }
 
-      return html.replace(
-        '<meta charset="UTF-8" />',
-        `<meta charset="UTF-8" />\n  ${metaTag}`
-      )
+      if (!html.includes(CHARSET_META_TAG)) {
+        throw new Error(`CSP plugin: missing ${CHARSET_META_TAG} in index.html.`);
+      }
+
+      const scriptHash = createHash('sha256').update(inlineScript).digest('base64');
+      const policy = buildContentSecurityPolicy(scriptHash);
+      const metaTag = `<meta http-equiv="Content-Security-Policy" content="${policy}" />`;
+
+      return html.replace(CHARSET_META_TAG, `${CHARSET_META_TAG}\n  ${metaTag}`);
     },
   },
-})
+});
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -52,37 +63,33 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
   build: {
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (!id.includes("node_modules")) return undefined
+          if (!id.includes('node_modules')) return undefined;
           if (
-            id.includes("framer-motion") ||
-            id.includes("motion-dom") ||
-            id.includes("motion-utils")
+            id.includes('framer-motion') ||
+            id.includes('motion-dom') ||
+            id.includes('motion-utils')
           ) {
-            return "framer-motion"
+            return 'framer-motion';
           }
-          if (id.includes("react-icons")) return "icons"
-          if (id.includes("i18next")) return "i18n"
-          if (
-            id.includes("react-dom") ||
-            id.includes("/react/") ||
-            id.includes("scheduler")
-          ) {
-            return "react-vendor"
+          if (id.includes('react-icons')) return 'icons';
+          if (id.includes('i18next')) return 'i18n';
+          if (id.includes('react-dom') || id.includes('/react/') || id.includes('scheduler')) {
+            return 'react-vendor';
           }
-          return undefined
+          return undefined;
         },
       },
     },
   },
   test: {
-    environment: "jsdom",
-    setupFiles: "./src/test/setup.ts",
+    environment: 'jsdom',
+    setupFiles: './src/test/setup.ts',
   },
 });

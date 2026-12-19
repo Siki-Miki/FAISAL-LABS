@@ -7,7 +7,6 @@ import arTranslation from './locales/ar/translation.json';
 import ruTranslation from './locales/ru/translation.json';
 import jaTranslation from './locales/ja/translation.json';
 
-
 const resources = {
   en: {
     translation: enTranslation,
@@ -37,8 +36,7 @@ i18n
     detection: {
       order: ['localStorage', 'navigator'],
       caches: ['localStorage'],
-      convertDetectedLanguage: (lng: string) =>
-        lng.toLowerCase().startsWith('jp') ? 'ja' : lng,
+      convertDetectedLanguage: (lng: string) => (lng.toLowerCase().startsWith('jp') ? 'ja' : lng),
     },
   });
 

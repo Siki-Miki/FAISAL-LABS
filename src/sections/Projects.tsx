@@ -1,11 +1,10 @@
-import React, { useRef } from 'react';
-import { m, useInView } from 'framer-motion';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
+import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 
 const Projects: React.FC = () => {
   const { t } = useTranslation();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   const projects = [
     {
@@ -29,54 +28,28 @@ const Projects: React.FC = () => {
   ];
 
   return (
-    <section id="projects" className="section-padding relative" ref={ref}>
+    <section id="projects" className="section-padding relative">
       <div className="container-main">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
-          >
-            {t('projects.label')}
-          </m.p>
-
-          <m.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5}}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 tracking-heading"
-          >
-            {t('projects.title')}
-          </m.h2>
-
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="text-lg text-primary leading-relaxed"
-          >
-            {t('projects.subtitle')}
-          </m.p>
-        </div>
+        <SectionHeading
+          label={t('projects.label')}
+          title={t('projects.title')}
+          subtitle={t('projects.subtitle')}
+        />
 
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
-            <m.div
+            <Reveal
               key={project.title}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5}}
+              y={50}
+              duration={0.5}
               whileHover={{ y: -10 }}
               className="group relative glass-card rounded-2xl overflow-hidden"
             >
               {/* Image */}
               <div className="relative h-48 md:h-56 overflow-hidden">
-                <div
-                  className="absolute inset-0 surface-gradient group-hover:scale-105 transition-transform duration-700"
-                />
+                <div className="absolute inset-0 surface-gradient group-hover:scale-105 transition-transform duration-700" />
                 <div
                   className="absolute inset-0 opacity-60"
                   style={{
@@ -109,11 +82,9 @@ const Projects: React.FC = () => {
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-foreground leading-relaxed">
-                  {project.description}
-                </p>
+                <p className="text-sm text-foreground leading-relaxed">{project.description}</p>
               </div>
-            </m.div>
+            </Reveal>
           ))}
         </div>
       </div>

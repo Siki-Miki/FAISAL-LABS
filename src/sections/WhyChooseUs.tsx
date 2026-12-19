@@ -1,12 +1,11 @@
-import React, { useRef } from 'react';
-import { m, useInView } from 'framer-motion';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FiCpu, FiSearch, FiLayers, FiHeadphones } from 'react-icons/fi';
+import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 
 const WhyChooseUs: React.FC = () => {
   const { t } = useTranslation();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   const items = [
     {
@@ -32,50 +31,25 @@ const WhyChooseUs: React.FC = () => {
   ];
 
   return (
-    <section id="why-us" className="section-padding relative" ref={ref}>
+    <section id="why-us" className="section-padding relative">
       <div className="container-main">
         {/* Header */}
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 mb-16">
-          <div>
-            <m.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6 }}
-              className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
-            >
-              {t('whyUs.label')}
-            </m.p>
+          <SectionHeading label={t('whyUs.label')} title={t('whyUs.title')} className="" />
 
-            <m.h2
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight tracking-heading"
-            >
-              {t('whyUs.title')}
-            </m.h2>
-          </div>
-
-          <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex items-end"
-          >
-            <p className="text-lg text-primary lg:pb-2">
-              {t('whyUs.subtitle')}
-            </p>
-          </m.div>
+          <Reveal y={30} duration={0.8} delay={0.4} className="flex items-end">
+            <p className="text-lg text-primary lg:pb-2">{t('whyUs.subtitle')}</p>
+          </Reveal>
         </div>
 
         {/* Items Grid */}
         <div className="grid md:grid-cols-2 gap-8">
           {items.map((item, index) => (
-            <m.div
+            <Reveal
               key={item.title}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.5 + index * 0.15 }}
+              y={40}
+              duration={0.6}
+              delay={0.5 + index * 0.15}
               className="group"
             >
               <div className="flex gap-6 p-6 rounded-xl transition-all duration-300 hover:bg-primary/10">
@@ -91,16 +65,14 @@ const WhyChooseUs: React.FC = () => {
                   <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors duration-300">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-foreground leading-relaxed">
-                    {item.description}
-                  </p>
+                  <p className="text-sm text-foreground leading-relaxed">{item.description}</p>
                 </div>
               </div>
 
               {index < items.length - 1 && (
                 <div className="h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent mt-6" />
               )}
-            </m.div>
+            </Reveal>
           ))}
         </div>
       </div>

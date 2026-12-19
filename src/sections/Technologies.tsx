@@ -1,11 +1,10 @@
-import React, { useRef } from 'react';
-import { m, useInView } from 'framer-motion';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
+import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 
 const Technologies: React.FC = () => {
   const { t } = useTranslation();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   const techs = [
     { name: 'React', categoryKey: 'frontend' },
@@ -27,46 +26,23 @@ const Technologies: React.FC = () => {
   ];
 
   return (
-    <section id="technologies" className="section-padding relative" ref={ref}>
+    <section id="technologies" className="section-padding relative">
       <div className="container-main">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
-          >
-            {t('technologies.label')}
-          </m.p>
-
-          <m.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 tracking-heading"
-          >
-            {t('technologies.title')}
-          </m.h2>
-
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg text-primary leading-relaxed"
-          >
-            {t('technologies.subtitle')}
-          </m.p>
-        </div>
+        <SectionHeading
+          label={t('technologies.label')}
+          title={t('technologies.title')}
+          subtitle={t('technologies.subtitle')}
+        />
 
         {/* Tech Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-4">
           {techs.map((tech) => (
-            <m.div
+            <Reveal
               key={tech.name}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.5}}
+              y={0}
+              scale={0.8}
+              duration={0.5}
               whileHover={{ scale: 1.05, y: -3 }}
               className="glass-card rounded-xl p-4 text-center group cursor-default"
             >
@@ -76,7 +52,7 @@ const Technologies: React.FC = () => {
               <p className="text-xs text-primary mt-1">
                 {t(`technologies.categories.${tech.categoryKey}`)}
               </p>
-            </m.div>
+            </Reveal>
           ))}
         </div>
       </div>

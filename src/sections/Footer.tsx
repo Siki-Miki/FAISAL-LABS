@@ -27,8 +27,11 @@ const Footer: React.FC = () => {
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
       {/* Background glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] pointer-events-none opacity-20"
-        style={{ background: 'radial-gradient(ellipse at center, var(--footer-glow) 0%, transparent 70%)' }}
+      <div
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] pointer-events-none opacity-20"
+        style={{
+          background: 'radial-gradient(ellipse at center, var(--footer-glow) 0%, transparent 70%)',
+        }}
       />
 
       <div className="container-main relative z-10">
@@ -42,9 +45,7 @@ const Footer: React.FC = () => {
             >
               FAISAL <span className="text-primary">LABS</span>
             </m.h3>
-            <p className="text-primary max-w-sm mb-6">
-              {t('footer.tagline')}
-            </p>
+            <p className="text-primary max-w-sm mb-6">{t('footer.tagline')}</p>
             <div className="flex gap-3">
               <m.a
                 href="https://github.com/SikiMiki"
@@ -136,9 +137,7 @@ const Footer: React.FC = () => {
         <div className="h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent mb-8" />
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-foreground/60">
-            {t('footer.rights')}
-          </p>
+          <p className="text-sm text-foreground/60">{t('footer.rights')}</p>
 
           <div className="flex items-center gap-6">
             <m.button

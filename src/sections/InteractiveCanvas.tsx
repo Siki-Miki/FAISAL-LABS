@@ -50,9 +50,7 @@ const detectParticleProfile = (): ParticleProfile => {
     (typeof memory === 'number' && memory > 0 && memory <= 2);
   const compactViewport = window.innerWidth < 768 || window.innerHeight < 600;
 
-  return constrainedHardware || compactViewport
-    ? PARTICLE_PROFILES.light
-    : PARTICLE_PROFILES.full;
+  return constrainedHardware || compactViewport ? PARTICLE_PROFILES.light : PARTICLE_PROFILES.full;
 };
 
 const InteractiveCanvas: React.FC = () => {
@@ -122,10 +120,7 @@ const InteractiveCanvas: React.FC = () => {
 
     const queueLine = (x1: number, y1: number, x2: number, y2: number, alpha: number) => {
       if (alpha <= 0.04) return;
-      const index = Math.min(
-        ALPHA_LEVELS - 1,
-        Math.floor(alpha * (ALPHA_LEVELS - 1) + 0.5)
-      );
+      const index = Math.min(ALPHA_LEVELS - 1, Math.floor(alpha * (ALPHA_LEVELS - 1) + 0.5));
       lineBuckets[index].push(x1, y1, x2, y2);
     };
 

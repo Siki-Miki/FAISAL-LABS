@@ -1,8 +1,10 @@
-import React, { useRef, useState } from 'react';
-import { m, useInView } from 'framer-motion';
+import React, { useState } from 'react';
+import { m } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiCopy, FiMail, FiMapPin, FiSend } from 'react-icons/fi';
 import { CONTACT_EMAIL } from '@/constants/contact';
+import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 
 type SubmitStatus = 'idle' | 'awaitingEmail';
 type CopyFeedback = 'idle' | 'email' | 'message' | 'error';
@@ -51,8 +53,6 @@ const copyTextToClipboard = async (text: string): Promise<boolean> => {
 
 const Contact: React.FC = () => {
   const { t } = useTranslation();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [copyFeedback, setCopyFeedback] = useState<CopyFeedback>('idle');
   const [formData, setFormData] = useState({
@@ -84,9 +84,7 @@ const Contact: React.FC = () => {
     openMailtoInSameTab(mailtoUrl);
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -114,66 +112,56 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="section-padding relative" ref={ref}>
+    <section id="contact" className="section-padding relative">
       <div className="container-main">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left - Info */}
-          <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-sm uppercase tracking-[0.3em] text-primary mb-4">
-              {t('contact.label')}
-            </p>
-
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 tracking-heading">
-              {t('contact.title')}
-            </h2>
-
-            <p className="text-lg text-primary mb-10 max-w-md">
-              {t('contact.subtitle')}
-            </p>
+          <div>
+            <SectionHeading
+              label={t('contact.label')}
+              title={t('contact.title')}
+              subtitle={t('contact.subtitle')}
+              className=""
+              subtitleClassName="mb-10 max-w-md"
+            />
 
             {/* Contact Info */}
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <FiMail className="w-5 h-5 text-primary" aria-hidden="true" />
+            <Reveal y={20} delay={0.4}>
+              <div className="space-y-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <FiMail className="w-5 h-5 text-primary" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-primary/60 uppercase tracking-wider mb-1">
+                      {t('contact.info.emailLabel')}
+                    </p>
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="text-foreground font-medium hover:text-primary transition-colors duration-300"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs text-primary/60 uppercase tracking-wider mb-1">
-                    {t('contact.info.emailLabel')}
-                  </p>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-foreground font-medium hover:text-primary transition-colors duration-300"
-                  >
-                    {CONTACT_EMAIL}
-                  </a>
-                </div>
-              </div>
 
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <FiMapPin className="w-5 h-5 text-primary" aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="text-xs text-primary/60 uppercase tracking-wider mb-1">
-                    {t('contact.info.locationLabel')}
-                  </p>
-                  <p className="text-foreground font-medium">{t('contact.info.location')}</p>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <FiMapPin className="w-5 h-5 text-primary" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-primary/60 uppercase tracking-wider mb-1">
+                      {t('contact.info.locationLabel')}
+                    </p>
+                    <p className="text-foreground font-medium">{t('contact.info.location')}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </m.div>
+            </Reveal>
+          </div>
 
           {/* Right - Form */}
-          <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
+          <Reveal y={30} duration={0.8} delay={0.2}>
             <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-6 md:p-8 space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
@@ -316,7 +304,7 @@ const Contact: React.FC = () => {
                 {t('contact.form.submit')}
               </m.button>
             </form>
-          </m.div>
+          </Reveal>
         </div>
       </div>
     </section>

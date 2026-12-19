@@ -1,12 +1,11 @@
-import React, { useRef } from 'react';
-import { m, useInView } from 'framer-motion';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FiStar } from 'react-icons/fi';
+import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 
 const Testimonials: React.FC = () => {
   const { t } = useTranslation();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   const testimonials = [
     {
@@ -33,46 +32,22 @@ const Testimonials: React.FC = () => {
   ];
 
   return (
-    <section id="testimonials" className="section-padding relative" ref={ref}>
+    <section id="testimonials" className="section-padding relative">
       <div className="container-main">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
-          >
-            {t('testimonials.label')}
-          </m.p>
-
-          <m.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 tracking-heading"
-          >
-            {t('testimonials.title')}
-          </m.h2>
-
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg text-primary leading-relaxed"
-          >
-            {t('testimonials.subtitle')}
-          </m.p>
-        </div>
+        <SectionHeading
+          label={t('testimonials.label')}
+          title={t('testimonials.title')}
+          subtitle={t('testimonials.subtitle')}
+        />
 
         {/* Testimonials Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((testimonial) => (
-            <m.div
+            <Reveal
               key={testimonial.name}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5}}
+              y={40}
+              duration={0.5}
               whileHover={{ y: -5 }}
               className="glass-card rounded-2xl p-6 md:p-8 group"
             >
@@ -100,8 +75,10 @@ const Testimonials: React.FC = () => {
 
               {/* Author */}
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/30 to-primary/10
-                                flex items-center justify-center text-sm font-bold text-primary">
+                <div
+                  className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/30 to-primary/10
+                                flex items-center justify-center text-sm font-bold text-primary"
+                >
                   {testimonial.name.charAt(0)}
                 </div>
                 <div>
@@ -111,7 +88,7 @@ const Testimonials: React.FC = () => {
                   </p>
                 </div>
               </div>
-            </m.div>
+            </Reveal>
           ))}
         </div>
       </div>

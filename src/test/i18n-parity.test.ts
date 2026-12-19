@@ -50,10 +50,9 @@ describe('i18n translation parity', () => {
     const baseMessages = flattenedByLocale.en;
     for (const [locale, messages] of Object.entries(flattenedByLocale)) {
       for (const key of baseKeys) {
-        expect(
-          extractPlaceholders(messages[key] ?? ''),
-          `${locale}:${key}`
-        ).toEqual(extractPlaceholders(baseMessages[key] ?? ''));
+        expect(extractPlaceholders(messages[key] ?? ''), `${locale}:${key}`).toEqual(
+          extractPlaceholders(baseMessages[key] ?? '')
+        );
       }
     }
   });

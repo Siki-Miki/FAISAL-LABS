@@ -1,12 +1,12 @@
-import React, { useRef, useState } from 'react';
-import { m, useInView, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
+import { m, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiPlus, FiMinus } from 'react-icons/fi';
+import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 
 const FAQ: React.FC = () => {
   const { t } = useTranslation();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const questions = [
@@ -37,40 +37,26 @@ const FAQ: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="section-padding relative" ref={ref}>
+    <section id="faq" className="section-padding relative">
       <div className="container-main">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left - Header */}
-          <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-sm uppercase tracking-[0.3em] text-primary mb-4">
-              {t('faq.label')}
-            </p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight tracking-heading">
-              {t('faq.title')}
-            </h2>
-          </m.div>
+          <SectionHeading
+            label={t('faq.label')}
+            title={t('faq.title')}
+            className=""
+            titleDelay={0}
+          />
 
           {/* Right - Questions */}
-          <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-4"
-          >
+          <Reveal y={30} duration={0.8} delay={0.2} className="space-y-4">
             {questions.map((item, index) => {
               const triggerId = `faq-trigger-${index}`;
               const panelId = `faq-panel-${index}`;
               const isOpen = openIndex === index;
 
               return (
-                <div
-                  key={index}
-                  className="glass-card rounded-xl overflow-hidden"
-                >
+                <div key={index} className="glass-card rounded-xl overflow-hidden">
                   <button
                     type="button"
                     id={triggerId}
@@ -84,9 +70,7 @@ const FAQ: React.FC = () => {
                     </span>
                     <span
                       className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
-                        isOpen
-                          ? 'bg-primary text-primary-foreground'
-                          : 'bg-primary/10 text-primary'
+                        isOpen ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary'
                       }`}
                     >
                       {isOpen ? (
@@ -97,11 +81,7 @@ const FAQ: React.FC = () => {
                     </span>
                   </button>
 
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={triggerId}
-                  >
+                  <div id={panelId} role="region" aria-labelledby={triggerId}>
                     <AnimatePresence initial={false}>
                       {isOpen && (
                         <m.div
@@ -113,9 +93,7 @@ const FAQ: React.FC = () => {
                         >
                           <div className="px-5 pb-5">
                             <div className="h-px bg-primary/10 mb-4" />
-                            <p className="text-sm text-primary leading-relaxed">
-                              {item.answer}
-                            </p>
+                            <p className="text-sm text-primary leading-relaxed">{item.answer}</p>
                           </div>
                         </m.div>
                       )}
@@ -124,7 +102,7 @@ const FAQ: React.FC = () => {
                 </div>
               );
             })}
-          </m.div>
+          </Reveal>
         </div>
       </div>
     </section>

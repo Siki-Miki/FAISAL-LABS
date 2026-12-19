@@ -181,8 +181,10 @@ const Navigation: React.FC = () => {
                                      hover:bg-primary/20 flex items-center gap-3
                                      ${currentLang === lang.code ? 'text-primary bg-primary/10' : 'text-foreground'}`}
                         >
-                          <span className="text-xs font-bold w-6 h-6 rounded-full bg-primary/20 
-                                           flex items-center justify-center">
+                          <span
+                            className="text-xs font-bold w-6 h-6 rounded-full bg-primary/20
+                                           flex items-center justify-center"
+                          >
                             {lang.flag}
                           </span>
                           {lang.label}

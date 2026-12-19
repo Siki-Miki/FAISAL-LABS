@@ -102,10 +102,8 @@ const setIntersection = (isIntersecting: boolean) => {
   });
 };
 
-const eventListenerCalls = (
-  spy: { mock: { calls: unknown[][] } },
-  type: string
-): unknown[][] => spy.mock.calls.filter((call) => call[0] === type);
+const eventListenerCalls = (spy: { mock: { calls: unknown[][] } }, type: string): unknown[][] =>
+  spy.mock.calls.filter((call) => call[0] === type);
 
 describe('InteractiveCanvas', () => {
   beforeEach(() => {

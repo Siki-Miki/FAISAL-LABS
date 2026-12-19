@@ -1,19 +1,11 @@
-import React, { useRef } from 'react';
-import { m, useInView } from 'framer-motion';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  FiShield,
-  FiCpu,
-  FiCode,
-  FiCloud,
-  FiRefreshCw,
-  FiTrendingUp,
-} from 'react-icons/fi';
+import { FiShield, FiCpu, FiCode, FiCloud, FiRefreshCw, FiTrendingUp } from 'react-icons/fi';
+import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 
 const Services: React.FC = () => {
   const { t } = useTranslation();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   const services = [
     {
@@ -55,54 +47,33 @@ const Services: React.FC = () => {
   ];
 
   return (
-    <section id="services" className="section-padding relative" ref={ref}>
+    <section id="services" className="section-padding relative">
       {/* Background glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-20"
-          style={{ background: 'radial-gradient(circle, rgba(56,139,255,0.15) 0%, transparent 70%)' }}
+          style={{
+            background: 'radial-gradient(circle, rgba(56,139,255,0.15) 0%, transparent 70%)',
+          }}
         />
       </div>
 
       <div className="container-main relative z-10">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-sm uppercase tracking-[0.3em] text-primary mb-4"
-          >
-            {t('services.label')}
-          </m.p>
-
-          <m.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 tracking-heading"
-          >
-            {t('services.title')}
-          </m.h2>
-
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg text-primary leading-relaxed"
-          >
-            {t('services.subtitle')}
-          </m.p>
-        </div>
+        <SectionHeading
+          label={t('services.label')}
+          title={t('services.title')}
+          subtitle={t('services.subtitle')}
+        />
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
-            <m.div
+            <Reveal
               key={service.title}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
+              y={40}
+              duration={0.6}
+              delay={0.3 + index * 0.1}
               whileHover={{ y: -8, transition: { duration: 0.3 } }}
               className="relative group"
             >
@@ -126,20 +97,19 @@ const Services: React.FC = () => {
                     {service.title}
                   </h3>
 
-                  <p className="text-sm text-primary leading-relaxed">
-                    {service.description}
-                  </p>
+                  <p className="text-sm text-primary leading-relaxed">{service.description}</p>
                 </div>
 
                 {/* Corner accent */}
                 <div
                   className="absolute top-0 right-0 w-20 h-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                   style={{
-                    background: 'radial-gradient(circle at top right, rgba(56,139,255,0.15) 0%, transparent 70%)',
+                    background:
+                      'radial-gradient(circle at top right, rgba(56,139,255,0.15) 0%, transparent 70%)',
                   }}
                 />
               </div>
-            </m.div>
+            </Reveal>
           ))}
         </div>
       </div>

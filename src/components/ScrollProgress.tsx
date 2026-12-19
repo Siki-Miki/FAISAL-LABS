@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  m,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from 'framer-motion';
+import { m, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 
 const ScrollProgress: React.FC = () => {
   const { i18n } = useTranslation();
