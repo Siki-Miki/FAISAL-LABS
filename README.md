@@ -64,7 +64,7 @@ https://<username>.github.io/FAISAL-LABS/
   - PowerShell: `$env:VITE_BASE='/'; pnpm build`
   - Bash: `VITE_BASE=/ pnpm build`
 
-الأصول العامة مثل `public/logo.webp` تُنسخ إلى جذر `dist/`، ويُشار إليها في `index.html` بمسار نسبي `./logo.webp` ليعمل مع أي `base`.
+الأصول العامة مثل `public/favicon.png` تُنسخ إلى جذر `dist/`، ويُشار إليها في `index.html` بمسار نسبي `./favicon.png` ليعمل مع أي `base`.
 
 ## النشر على GitHub Pages
 
@@ -81,7 +81,7 @@ pnpm deploy:gh
 
 - `<meta http-equiv="Content-Security-Policy">` مع هاش SHA-256 لسكربت الثيم المضمّن (لأن GitHub Pages لا يدعم ترويسات HTTP مخصصة).
 - تقسيم الحزم (`manualChunks`) إلى `react-vendor` و`framer-motion` و`i18n` و`icons`.
-- ضغط أصول مثل `logo.webp` (1092×1024) مع الحفاظ على أبعادها وجودتها.
+- ضغط أصول مثل `favicon.png` (1092×1024) مع الحفاظ على أبعادها وجودتها.
 
 ## التكامل المستمر والنشر التلقائي (GitHub Actions)
 
@@ -101,7 +101,7 @@ pnpm deploy:gh
 ## بنية مختصرة
 
 ```text
-public/            الأصول العامة (logo.webp)
+public/            الأصول العامة (favicon.png)
 src/
   components/      Navigation, ScrollProgress, ScrollToTop
   contexts/        ThemeContext
