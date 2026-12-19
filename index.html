@@ -1,22 +1,103 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAISAL LABS</title>
-  <link rel="icon" type="image/png" href="/FAISAL-LABS/assets/logo-DeDwr7VL.webp" />
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-51ZoaSQxr2ahiJlGLwsdNxAEh4sKYKvSxmhvZRzV5gk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="Faisal Labs builds AI-driven cybersecurity, cloud infrastructure, and software solutions for modern enterprises."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0B141D" />
+    <link rel="canonical" href="https://sikimiki.github.io/FAISAL-LABS/" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&family=Roboto:wght@400;700&display=swap"
-    rel="stylesheet"
-  />
-  <script type="module" crossorigin src="/FAISAL-LABS/assets/index-C-QQnTzS.js"></script>
-  <link rel="modulepreload" crossorigin href="/FAISAL-LABS/assets/framer-motion-DXK2Cwtq.js">
-  <link rel="stylesheet" crossorigin href="/FAISAL-LABS/assets/index-DiO4_Rs2.css">
-</head>
-<body>
-  <div id="root"></div>
-</body>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FAISAL LABS" />
+    <meta property="og:url" content="https://sikimiki.github.io/FAISAL-LABS/" />
+    <meta property="og:title" content="FAISAL LABS" />
+    <meta
+      property="og:description"
+      content="Advanced AI-driven cybersecurity and threat intelligence for the modern enterprise."
+    />
+    <meta property="og:image" content="https://sikimiki.github.io/FAISAL-LABS/favicon.png" />
+    <meta property="og:image:alt" content="FAISAL LABS logo" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FAISAL LABS" />
+    <meta
+      name="twitter:description"
+      content="Advanced AI-driven cybersecurity and threat intelligence for the modern enterprise."
+    />
+    <meta name="twitter:image" content="https://sikimiki.github.io/FAISAL-LABS/favicon.png" />
+    <meta name="twitter:image:alt" content="FAISAL LABS logo" />
+
+    <title>FAISAL LABS</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <script id="theme-bootstrap">
+      (function () {
+        var root = document.documentElement;
+        var theme = 'dark';
+        try {
+          var stored = localStorage.getItem('faisal-labs-theme');
+          if (stored === 'light' || stored === 'dark') {
+            theme = stored;
+          } else if (!(
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          )) {
+            theme = 'light';
+          }
+        } catch (e) {
+          theme =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+        }
+
+        root.classList.add(theme);
+        root.style.colorScheme = theme;
+        var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', theme === 'light' ? '#E5E7EB' : '#0B141D');
+        }
+
+        var supported = ['en', 'ar', 'ru', 'ja'];
+        var storedLang = '';
+        try {
+          storedLang = (localStorage.getItem('i18nextLng') || '').toLowerCase();
+        } catch (e) {}
+        if (storedLang.indexOf('jp') === 0) storedLang = 'ja';
+        var lang = storedLang.split('-')[0];
+        if (supported.indexOf(lang) === -1) {
+          var browserLang = (
+            typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'en'
+          ).toLowerCase();
+          if (browserLang.indexOf('jp') === 0) browserLang = 'ja';
+          lang = browserLang.split('-')[0];
+          if (supported.indexOf(lang) === -1) lang = 'en';
+        }
+        root.lang = lang;
+        root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/FAISAL-LABS/assets/index-EWKQTB9H.js"></script>
+    <link rel="modulepreload" crossorigin href="/FAISAL-LABS/assets/react-vendor-C-lvOkPt.js">
+    <link rel="modulepreload" crossorigin href="/FAISAL-LABS/assets/i18n-CTO9FfGm.js">
+    <link rel="modulepreload" crossorigin href="/FAISAL-LABS/assets/icons-F7-36Piy.js">
+    <link rel="modulepreload" crossorigin href="/FAISAL-LABS/assets/framer-motion-Cv-WlNZx.js">
+    <link rel="stylesheet" crossorigin href="/FAISAL-LABS/assets/index-bZLkc-D8.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>
