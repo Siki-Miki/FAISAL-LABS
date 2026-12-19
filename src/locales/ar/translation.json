@@ -212,14 +212,12 @@
       }
     },
     "info": {
-      "title": "معلومات التواصل",
       "emailLabel": "البريد الإلكتروني",
       "locationLabel": "الموقع",
       "location": "عالمياً · نعتمد العمل عن بُعد أولاً"
     }
   },
   "footer": {
-    "company": "فيصل لابز (Faisal Labs)",
     "tagline": "نهندس الغد.",
     "rights": "© 2026 فيصل لابز. جميع الحقوق محفوظة.",
     "headings": {
@@ -241,11 +239,5 @@
     "changeLanguage": "تغيير اللغة",
     "toggleMenu": "تبديل القائمة"
   },
-  "loading": "جاري التحميل...",
-  "scrollToTop": "العودة للأعلى",
-  "language": "اللغة",
-  "theme": {
-    "dark": "داكن",
-    "light": "فاتح"
-  }
+  "scrollToTop": "العودة للأعلى"
 }

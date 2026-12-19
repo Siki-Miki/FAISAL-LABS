@@ -212,14 +212,12 @@
       }
     },
     "info": {
-      "title": "Контактная информация",
       "emailLabel": "Электронная почта",
       "locationLabel": "Местоположение",
       "location": "По всему миру · Удаленный формат работы (Remote-First)"
     }
   },
   "footer": {
-    "company": "Faisal Labs",
     "tagline": "Проектируем завтрашний день.",
     "rights": "© 2026 Faisal Labs. Все права защищены.",
     "headings": {
@@ -241,11 +239,5 @@
     "changeLanguage": "Сменить язык",
     "toggleMenu": "Переключить меню"
   },
-  "loading": "Загрузка...",
-  "scrollToTop": "Наверх",
-  "language": "Язык",
-  "theme": {
-    "dark": "Темная",
-    "light": "Светлая"
-  }
+  "scrollToTop": "Наверх"
 }

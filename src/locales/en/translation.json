@@ -212,14 +212,12 @@
       }
     },
     "info": {
-      "title": "Contact Information",
       "emailLabel": "Email",
       "locationLabel": "Location",
       "location": "Global · Remote-First"
     }
   },
   "footer": {
-    "company": "Faisal Labs",
     "tagline": "Engineering Tomorrow.",
     "rights": "© 2026 Faisal Labs. All rights reserved.",
     "headings": {
@@ -241,11 +239,5 @@
     "changeLanguage": "Change language",
     "toggleMenu": "Toggle menu"
   },
-  "loading": "Loading...",
-  "scrollToTop": "Back to top",
-  "language": "Language",
-  "theme": {
-    "dark": "Dark",
-    "light": "Light"
-  }
+  "scrollToTop": "Back to top"
 }
