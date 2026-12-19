@@ -3,7 +3,7 @@ import { m, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiMenu, FiX, FiSun, FiMoon, FiGlobe } from 'react-icons/fi';
 import { useTheme } from '@/contexts/ThemeContext';
-import { getScrollBehavior } from '@/utils/helpers';
+import { scrollToSection, scrollToTop } from '@/utils/helpers';
 
 const Navigation: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -78,17 +78,10 @@ const Navigation: React.FC = () => {
     setLangDropdownOpen(false);
   };
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: getScrollBehavior() });
-    }
-    setMobileMenuOpen(false);
-  };
-
   const handleAnchorClick = (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     scrollToSection(href);
+    setMobileMenuOpen(false);
   };
 
   return (
@@ -108,7 +101,7 @@ const Navigation: React.FC = () => {
               href="#hero"
               onClick={(e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: getScrollBehavior() });
+                scrollToTop();
               }}
               className="flex items-center gap-2"
               whileHover={{ scale: 1.02 }}

@@ -7,9 +7,14 @@ export const getScrollBehavior = (): ScrollBehavior => {
   return prefersReducedMotion() ? 'auto' : 'smooth';
 };
 
-export const scrollToSection = (sectionId: string) => {
-  const element = document.getElementById(sectionId);
+export const scrollToSection = (target: string) => {
+  const id = target.startsWith('#') ? target.slice(1) : target;
+  const element = document.getElementById(id);
   if (element) {
-    element.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
+    element.scrollIntoView({ behavior: getScrollBehavior() });
   }
+};
+
+export const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: getScrollBehavior() });
 };

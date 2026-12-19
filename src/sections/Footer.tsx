@@ -2,7 +2,7 @@ import React from 'react';
 import { m } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import InteractiveCanvas from './InteractiveCanvas';
-import { getScrollBehavior } from '@/utils/helpers';
+import { scrollToSection, scrollToTop } from '@/utils/helpers';
 import { FiGithub, FiLinkedin, FiTwitter, FiArrowUp } from 'react-icons/fi';
 
 const Footer: React.FC = () => {
@@ -19,14 +19,6 @@ const Footer: React.FC = () => {
     { key: 'faq', href: '#faq' },
     { key: 'contact', href: '#contact' },
   ];
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: getScrollBehavior() });
-  };
-
-  const scrollToSection = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: getScrollBehavior() });
-  };
 
   return (
     <footer className="relative pt-20 pb-8 overflow-hidden">

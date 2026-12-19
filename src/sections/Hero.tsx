@@ -3,7 +3,7 @@ import { m } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 // 1. استدعاء الأنميشن من الملف المشترك
 import InteractiveCanvas from './InteractiveCanvas';
-import { getScrollBehavior } from '@/utils/helpers';
+import { scrollToSection } from '@/utils/helpers';
 
 const Hero: React.FC = () => {
   const { t } = useTranslation();
@@ -61,9 +61,7 @@ const Hero: React.FC = () => {
                 href="#services"
                 onClick={(e) => {
                   e.preventDefault();
-                  document
-                    .getElementById('services')
-                    ?.scrollIntoView({ behavior: getScrollBehavior() });
+                  scrollToSection('services');
                 }}
                 className="btn-primary"
               >
@@ -73,9 +71,7 @@ const Hero: React.FC = () => {
                 href="#about"
                 onClick={(e) => {
                   e.preventDefault();
-                  document
-                    .getElementById('about')
-                    ?.scrollIntoView({ behavior: getScrollBehavior() });
+                  scrollToSection('about');
                 }}
                 className="btn-ghost"
               >

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiArrowUp } from 'react-icons/fi';
-import { getScrollBehavior } from '@/utils/helpers';
+import { scrollToTop } from '@/utils/helpers';
 
 const ScrollToTop: React.FC = () => {
   const { t } = useTranslation();
@@ -15,10 +15,6 @@ const ScrollToTop: React.FC = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: getScrollBehavior() });
-  };
 
   return (
     <AnimatePresence>
